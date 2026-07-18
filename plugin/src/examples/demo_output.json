@@ -1,0 +1,1112 @@
+{
+  "as_of": "2026-07-10T12:00:00+09:00",
+  "caller_input_digest": "5916836e25f5dd9caef65d964c5f2e512afd2bb02edbae68244beaf1e1abd080",
+  "campaign_id": "demo_campaign_b6e43487bf9ee521",
+  "candidates": [
+    {
+      "allocated_budget": 0,
+      "assignment": "WAITLIST_CONTROL",
+      "budget_cap": 1100000,
+      "candidate_id": "demo_candidate_01",
+      "claim_id": "claim_retinal_usage",
+      "claim_ledger": {
+        "approved_at": "2026-01-15T09:00:00+09:00",
+        "approved_by": "seedledger_trusted_policy_owner_v1",
+        "claim_id": "claim_retinal_usage",
+        "normalized_claim_text": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다.",
+        "product_id": "meditherapy_retinal_skinbooster_cream",
+        "ready": true,
+        "sources": [
+          {
+            "content_digest": "44ea25dfc8f7ba46685a7c3ea40e6026287966b6a7ddde0b27d2014d0bfab66a",
+            "evidence_id": "ev_product_claim_retinal_usage",
+            "reason": null,
+            "source_label": "SeedLedger trusted bundled product-policy snapshot",
+            "source_ref": "${PLUGIN_ROOT}/references/product_snapshots/meditherapy_retinal_skinbooster_cream.json",
+            "source_sha256": "a69233ec07adb55ac676cdf62cf924e404f99947513f0bf9d072d1314e31b278",
+            "status": "VERIFIED_SOURCE",
+            "trusted_registry_path": "references/trusted_product_registry.json"
+          }
+        ],
+        "trusted_policy_match": true
+      },
+      "compliance_failures": [],
+      "creator": {
+        "audience_segment": "25-39_skincare_routine",
+        "follower_band": "20k-80k",
+        "handle": "demo_skin_diary_01",
+        "platform": "instagram",
+        "stable_creator_id": "demo_creator_01"
+      },
+      "evidence_failures": [],
+      "evidence_ledger": [
+        {
+          "field": "signals.audience_fit",
+          "ready": true,
+          "reported_value": 0.86,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "b2aa969b03b3bcd1a7aa48f0b8d311492dd9330242c76e7b4b0a8ad05898462f",
+              "evidence_id": "ev_demo_creator_01_audience_fit",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_01.json",
+              "source_sha256": "92e3fead2ed983a8f78b748079bedfdef1f3b30e8ebdc277092629c6c9bcb412",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_views",
+          "ready": true,
+          "reported_value": 42000,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "c18d4cbad6a778b727bac4c7572a747cf105ad959e684f3d3c123d3e4071a5ca",
+              "evidence_id": "ev_demo_creator_01_median_views",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_01.json",
+              "source_sha256": "92e3fead2ed983a8f78b748079bedfdef1f3b30e8ebdc277092629c6c9bcb412",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_engagement_rate",
+          "ready": true,
+          "reported_value": 0.047,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "e5d3e87c0a26675ae12192390b2d51a0583a61dc00d0baad851976137544256f",
+              "evidence_id": "ev_demo_creator_01_median_engagement_rate",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_01.json",
+              "source_sha256": "92e3fead2ed983a8f78b748079bedfdef1f3b30e8ebdc277092629c6c9bcb412",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.prior_experiments",
+          "ready": true,
+          "reported_value": 0,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+              "evidence_id": "ev_demo_creator_01_prior_experiments",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_01.json",
+              "source_sha256": "92e3fead2ed983a8f78b748079bedfdef1f3b30e8ebdc277092629c6c9bcb412",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        }
+      ],
+      "gate": "ELIGIBLE",
+      "gate_executed_before_priority": true,
+      "hook_id": "hook_routine_01",
+      "priority": {
+        "causal_claim": false,
+        "components": {
+          "audience_fit": 0.86,
+          "delivery_signal": 0.89,
+          "learning_priority": 1.0
+        },
+        "formula": "audience_fit*w + mean(capped_views_ratio,capped_engagement_ratio)*w + 1/(1+creator_prior_experiments+capped_product_outcomes)*w",
+        "name": "decision_priority_not_incrementality",
+        "prior_learning_adjustment": {
+          "cap": 5,
+          "creator_prior_experiments": 0,
+          "effective_prior_experiments": 0,
+          "product_outcomes_used": 0
+        },
+        "score": 0.9055,
+        "weights": {
+          "audience_fit": 0.4,
+          "delivery_signal": 0.35,
+          "learning_priority": 0.25
+        }
+      },
+      "stable_creator_id": "demo_creator_01"
+    },
+    {
+      "allocated_budget": 1091484,
+      "assignment": "SEED_NOW",
+      "budget_cap": 1200000,
+      "candidate_id": "demo_candidate_03",
+      "claim_id": "claim_retinal_usage",
+      "claim_ledger": {
+        "approved_at": "2026-01-15T09:00:00+09:00",
+        "approved_by": "seedledger_trusted_policy_owner_v1",
+        "claim_id": "claim_retinal_usage",
+        "normalized_claim_text": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다.",
+        "product_id": "meditherapy_retinal_skinbooster_cream",
+        "ready": true,
+        "sources": [
+          {
+            "content_digest": "44ea25dfc8f7ba46685a7c3ea40e6026287966b6a7ddde0b27d2014d0bfab66a",
+            "evidence_id": "ev_product_claim_retinal_usage",
+            "reason": null,
+            "source_label": "SeedLedger trusted bundled product-policy snapshot",
+            "source_ref": "${PLUGIN_ROOT}/references/product_snapshots/meditherapy_retinal_skinbooster_cream.json",
+            "source_sha256": "a69233ec07adb55ac676cdf62cf924e404f99947513f0bf9d072d1314e31b278",
+            "status": "VERIFIED_SOURCE",
+            "trusted_registry_path": "references/trusted_product_registry.json"
+          }
+        ],
+        "trusted_policy_match": true
+      },
+      "compliance_failures": [],
+      "creator": {
+        "audience_segment": "25-39_skincare_routine",
+        "follower_band": "20k-80k",
+        "handle": "demo_skin_diary_03",
+        "platform": "instagram",
+        "stable_creator_id": "demo_creator_03"
+      },
+      "evidence_failures": [],
+      "evidence_ledger": [
+        {
+          "field": "signals.audience_fit",
+          "ready": true,
+          "reported_value": 0.91,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "57d11d85094fc3ae6eb63609b29714b7e76feb15342e6c999cbb5433806c6834",
+              "evidence_id": "ev_demo_creator_03_audience_fit",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_03.json",
+              "source_sha256": "840fc98f8dc406e67fa741b3c009dc380621f90d0e3d0769b2130f793192f2f9",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_views",
+          "ready": true,
+          "reported_value": 30000,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "891937cb335016e9c7074c3781dcb1364e0c660733a8889bbeae83e6aa759be6",
+              "evidence_id": "ev_demo_creator_03_median_views",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_03.json",
+              "source_sha256": "840fc98f8dc406e67fa741b3c009dc380621f90d0e3d0769b2130f793192f2f9",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_engagement_rate",
+          "ready": true,
+          "reported_value": 0.054,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "abf94164a33de5369703cbfd787f8e95e143218259c53c14ff45dd0f869af273",
+              "evidence_id": "ev_demo_creator_03_median_engagement_rate",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_03.json",
+              "source_sha256": "840fc98f8dc406e67fa741b3c009dc380621f90d0e3d0769b2130f793192f2f9",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.prior_experiments",
+          "ready": true,
+          "reported_value": 0,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+              "evidence_id": "ev_demo_creator_03_prior_experiments",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_03.json",
+              "source_sha256": "840fc98f8dc406e67fa741b3c009dc380621f90d0e3d0769b2130f793192f2f9",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        }
+      ],
+      "gate": "ELIGIBLE",
+      "gate_executed_before_priority": true,
+      "hook_id": "hook_routine_03",
+      "priority": {
+        "causal_claim": false,
+        "components": {
+          "audience_fit": 0.91,
+          "delivery_signal": 0.8,
+          "learning_priority": 1.0
+        },
+        "formula": "audience_fit*w + mean(capped_views_ratio,capped_engagement_ratio)*w + 1/(1+creator_prior_experiments+capped_product_outcomes)*w",
+        "name": "decision_priority_not_incrementality",
+        "prior_learning_adjustment": {
+          "cap": 5,
+          "creator_prior_experiments": 0,
+          "effective_prior_experiments": 0,
+          "product_outcomes_used": 0
+        },
+        "score": 0.894,
+        "weights": {
+          "audience_fit": 0.4,
+          "delivery_signal": 0.35,
+          "learning_priority": 0.25
+        }
+      },
+      "stable_creator_id": "demo_creator_03"
+    },
+    {
+      "allocated_budget": 959570,
+      "assignment": "SEED_NOW",
+      "budget_cap": 1050000,
+      "candidate_id": "demo_candidate_02",
+      "claim_id": "claim_retinal_usage",
+      "claim_ledger": {
+        "approved_at": "2026-01-15T09:00:00+09:00",
+        "approved_by": "seedledger_trusted_policy_owner_v1",
+        "claim_id": "claim_retinal_usage",
+        "normalized_claim_text": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다.",
+        "product_id": "meditherapy_retinal_skinbooster_cream",
+        "ready": true,
+        "sources": [
+          {
+            "content_digest": "44ea25dfc8f7ba46685a7c3ea40e6026287966b6a7ddde0b27d2014d0bfab66a",
+            "evidence_id": "ev_product_claim_retinal_usage",
+            "reason": null,
+            "source_label": "SeedLedger trusted bundled product-policy snapshot",
+            "source_ref": "${PLUGIN_ROOT}/references/product_snapshots/meditherapy_retinal_skinbooster_cream.json",
+            "source_sha256": "a69233ec07adb55ac676cdf62cf924e404f99947513f0bf9d072d1314e31b278",
+            "status": "VERIFIED_SOURCE",
+            "trusted_registry_path": "references/trusted_product_registry.json"
+          }
+        ],
+        "trusted_policy_match": true
+      },
+      "compliance_failures": [],
+      "creator": {
+        "audience_segment": "25-39_skincare_routine",
+        "follower_band": "20k-80k",
+        "handle": "demo_skin_diary_02",
+        "platform": "instagram",
+        "stable_creator_id": "demo_creator_02"
+      },
+      "evidence_failures": [],
+      "evidence_ledger": [
+        {
+          "field": "signals.audience_fit",
+          "ready": true,
+          "reported_value": 0.78,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "5ee92f21d3c61bf71992119e116c4770aafb5a14f78c0516037dd41f8f6746f8",
+              "evidence_id": "ev_demo_creator_02_audience_fit",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_02.json",
+              "source_sha256": "8b661aee22b5c32bd994fcd8b3c3d13e9c6a0dabf1451f67de06a1b513fc9a88",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_views",
+          "ready": true,
+          "reported_value": 56000,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "773993ea80e1a14d8548a3cd53c8ec53313b7a034c0e47d0e8153dfaeebe1751",
+              "evidence_id": "ev_demo_creator_02_median_views",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_02.json",
+              "source_sha256": "8b661aee22b5c32bd994fcd8b3c3d13e9c6a0dabf1451f67de06a1b513fc9a88",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_engagement_rate",
+          "ready": true,
+          "reported_value": 0.038,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "338dce916713a6860dc508ab3311a09eeea0e745621b8872e246f1c7073c7641",
+              "evidence_id": "ev_demo_creator_02_median_engagement_rate",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_02.json",
+              "source_sha256": "8b661aee22b5c32bd994fcd8b3c3d13e9c6a0dabf1451f67de06a1b513fc9a88",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.prior_experiments",
+          "ready": true,
+          "reported_value": 1,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+              "evidence_id": "ev_demo_creator_02_prior_experiments",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_02.json",
+              "source_sha256": "8b661aee22b5c32bd994fcd8b3c3d13e9c6a0dabf1451f67de06a1b513fc9a88",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        }
+      ],
+      "gate": "ELIGIBLE",
+      "gate_executed_before_priority": true,
+      "hook_id": "hook_routine_02",
+      "priority": {
+        "causal_claim": false,
+        "components": {
+          "audience_fit": 0.78,
+          "delivery_signal": 0.88,
+          "learning_priority": 0.5
+        },
+        "formula": "audience_fit*w + mean(capped_views_ratio,capped_engagement_ratio)*w + 1/(1+creator_prior_experiments+capped_product_outcomes)*w",
+        "name": "decision_priority_not_incrementality",
+        "prior_learning_adjustment": {
+          "cap": 5,
+          "creator_prior_experiments": 1,
+          "effective_prior_experiments": 1,
+          "product_outcomes_used": 0
+        },
+        "score": 0.745,
+        "weights": {
+          "audience_fit": 0.4,
+          "delivery_signal": 0.35,
+          "learning_priority": 0.25
+        }
+      },
+      "stable_creator_id": "demo_creator_02"
+    },
+    {
+      "allocated_budget": 948946,
+      "assignment": "SEED_NOW",
+      "budget_cap": 1000000,
+      "candidate_id": "demo_candidate_05",
+      "claim_id": "claim_retinal_usage",
+      "claim_ledger": {
+        "approved_at": "2026-01-15T09:00:00+09:00",
+        "approved_by": "seedledger_trusted_policy_owner_v1",
+        "claim_id": "claim_retinal_usage",
+        "normalized_claim_text": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다.",
+        "product_id": "meditherapy_retinal_skinbooster_cream",
+        "ready": true,
+        "sources": [
+          {
+            "content_digest": "44ea25dfc8f7ba46685a7c3ea40e6026287966b6a7ddde0b27d2014d0bfab66a",
+            "evidence_id": "ev_product_claim_retinal_usage",
+            "reason": null,
+            "source_label": "SeedLedger trusted bundled product-policy snapshot",
+            "source_ref": "${PLUGIN_ROOT}/references/product_snapshots/meditherapy_retinal_skinbooster_cream.json",
+            "source_sha256": "a69233ec07adb55ac676cdf62cf924e404f99947513f0bf9d072d1314e31b278",
+            "status": "VERIFIED_SOURCE",
+            "trusted_registry_path": "references/trusted_product_registry.json"
+          }
+        ],
+        "trusted_policy_match": true
+      },
+      "compliance_failures": [],
+      "creator": {
+        "audience_segment": "25-39_skincare_routine",
+        "follower_band": "20k-80k",
+        "handle": "demo_skin_diary_05",
+        "platform": "instagram",
+        "stable_creator_id": "demo_creator_05"
+      },
+      "evidence_failures": [],
+      "evidence_ledger": [
+        {
+          "field": "signals.audience_fit",
+          "ready": true,
+          "reported_value": 0.82,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "5bcccbeaf5d2a2118d29892cbe54534cecba8f031e0c9333632281250d7cf5f5",
+              "evidence_id": "ev_demo_creator_05_audience_fit",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_05.json",
+              "source_sha256": "e172bfafe2aaeaa4f09f4e5c6bdfe16284d06bda87865f562cd34f2c33921dd9",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_views",
+          "ready": true,
+          "reported_value": 36000,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "55ae5ae5323b351f78b215b8082ab5450d982f174c42b2a2a1f1ee5d89b7736b",
+              "evidence_id": "ev_demo_creator_05_median_views",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_05.json",
+              "source_sha256": "e172bfafe2aaeaa4f09f4e5c6bdfe16284d06bda87865f562cd34f2c33921dd9",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_engagement_rate",
+          "ready": true,
+          "reported_value": 0.044,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "f36a27b2e51e90c9123b452bea2c3fbefb5e89037d4119d7a43875038d09e857",
+              "evidence_id": "ev_demo_creator_05_median_engagement_rate",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_05.json",
+              "source_sha256": "e172bfafe2aaeaa4f09f4e5c6bdfe16284d06bda87865f562cd34f2c33921dd9",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.prior_experiments",
+          "ready": true,
+          "reported_value": 1,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+              "evidence_id": "ev_demo_creator_05_prior_experiments",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_05.json",
+              "source_sha256": "e172bfafe2aaeaa4f09f4e5c6bdfe16284d06bda87865f562cd34f2c33921dd9",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        }
+      ],
+      "gate": "ELIGIBLE",
+      "gate_executed_before_priority": true,
+      "hook_id": "hook_routine_05",
+      "priority": {
+        "causal_claim": false,
+        "components": {
+          "audience_fit": 0.82,
+          "delivery_signal": 0.8,
+          "learning_priority": 0.5
+        },
+        "formula": "audience_fit*w + mean(capped_views_ratio,capped_engagement_ratio)*w + 1/(1+creator_prior_experiments+capped_product_outcomes)*w",
+        "name": "decision_priority_not_incrementality",
+        "prior_learning_adjustment": {
+          "cap": 5,
+          "creator_prior_experiments": 1,
+          "effective_prior_experiments": 1,
+          "product_outcomes_used": 0
+        },
+        "score": 0.733,
+        "weights": {
+          "audience_fit": 0.4,
+          "delivery_signal": 0.35,
+          "learning_priority": 0.25
+        }
+      },
+      "stable_creator_id": "demo_creator_05"
+    },
+    {
+      "allocated_budget": 0,
+      "assignment": "WAITLIST_CONTROL",
+      "budget_cap": 950000,
+      "candidate_id": "demo_candidate_04",
+      "claim_id": "claim_retinal_usage",
+      "claim_ledger": {
+        "approved_at": "2026-01-15T09:00:00+09:00",
+        "approved_by": "seedledger_trusted_policy_owner_v1",
+        "claim_id": "claim_retinal_usage",
+        "normalized_claim_text": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다.",
+        "product_id": "meditherapy_retinal_skinbooster_cream",
+        "ready": true,
+        "sources": [
+          {
+            "content_digest": "44ea25dfc8f7ba46685a7c3ea40e6026287966b6a7ddde0b27d2014d0bfab66a",
+            "evidence_id": "ev_product_claim_retinal_usage",
+            "reason": null,
+            "source_label": "SeedLedger trusted bundled product-policy snapshot",
+            "source_ref": "${PLUGIN_ROOT}/references/product_snapshots/meditherapy_retinal_skinbooster_cream.json",
+            "source_sha256": "a69233ec07adb55ac676cdf62cf924e404f99947513f0bf9d072d1314e31b278",
+            "status": "VERIFIED_SOURCE",
+            "trusted_registry_path": "references/trusted_product_registry.json"
+          }
+        ],
+        "trusted_policy_match": true
+      },
+      "compliance_failures": [],
+      "creator": {
+        "audience_segment": "25-39_skincare_routine",
+        "follower_band": "20k-80k",
+        "handle": "demo_skin_diary_04",
+        "platform": "instagram",
+        "stable_creator_id": "demo_creator_04"
+      },
+      "evidence_failures": [],
+      "evidence_ledger": [
+        {
+          "field": "signals.audience_fit",
+          "ready": true,
+          "reported_value": 0.7,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "973b372a514f91db8219fef585cdf81b09196afd7948f5fb1e29c2016dd995a0",
+              "evidence_id": "ev_demo_creator_04_audience_fit",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_04.json",
+              "source_sha256": "f0da5c5edefd71535f6c5fe9c4e047f7dc7d8ac040d083299a31dd904affced9",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_views",
+          "ready": true,
+          "reported_value": 67000,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "79017df6ed7a84714097b53176d77f17f3d91ca6549d75601ae1230c37f6803a",
+              "evidence_id": "ev_demo_creator_04_median_views",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_04.json",
+              "source_sha256": "f0da5c5edefd71535f6c5fe9c4e047f7dc7d8ac040d083299a31dd904affced9",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_engagement_rate",
+          "ready": true,
+          "reported_value": 0.031,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "8d6950541bdd0a9256359a44dbd25e3e079278d00d3ac8a37fdf7f1a720bd3f0",
+              "evidence_id": "ev_demo_creator_04_median_engagement_rate",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_04.json",
+              "source_sha256": "f0da5c5edefd71535f6c5fe9c4e047f7dc7d8ac040d083299a31dd904affced9",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.prior_experiments",
+          "ready": true,
+          "reported_value": 2,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+              "evidence_id": "ev_demo_creator_04_prior_experiments",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_04.json",
+              "source_sha256": "f0da5c5edefd71535f6c5fe9c4e047f7dc7d8ac040d083299a31dd904affced9",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        }
+      ],
+      "gate": "ELIGIBLE",
+      "gate_executed_before_priority": true,
+      "hook_id": "hook_routine_04",
+      "priority": {
+        "causal_claim": false,
+        "components": {
+          "audience_fit": 0.7,
+          "delivery_signal": 0.81,
+          "learning_priority": 0.333333333
+        },
+        "formula": "audience_fit*w + mean(capped_views_ratio,capped_engagement_ratio)*w + 1/(1+creator_prior_experiments+capped_product_outcomes)*w",
+        "name": "decision_priority_not_incrementality",
+        "prior_learning_adjustment": {
+          "cap": 5,
+          "creator_prior_experiments": 2,
+          "effective_prior_experiments": 2,
+          "product_outcomes_used": 0
+        },
+        "score": 0.646833333,
+        "weights": {
+          "audience_fit": 0.4,
+          "delivery_signal": 0.35,
+          "learning_priority": 0.25
+        }
+      },
+      "stable_creator_id": "demo_creator_04"
+    },
+    {
+      "allocated_budget": 0,
+      "assignment": "NOT_ASSIGNED",
+      "budget_cap": 900000,
+      "candidate_id": "demo_candidate_06",
+      "claim_id": "claim_retinal_usage",
+      "claim_ledger": {
+        "approved_at": "2026-01-15T09:00:00+09:00",
+        "approved_by": "seedledger_trusted_policy_owner_v1",
+        "claim_id": "claim_retinal_usage",
+        "normalized_claim_text": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다.",
+        "product_id": "meditherapy_retinal_skinbooster_cream",
+        "ready": true,
+        "sources": [
+          {
+            "content_digest": "44ea25dfc8f7ba46685a7c3ea40e6026287966b6a7ddde0b27d2014d0bfab66a",
+            "evidence_id": "ev_product_claim_retinal_usage",
+            "reason": null,
+            "source_label": "SeedLedger trusted bundled product-policy snapshot",
+            "source_ref": "${PLUGIN_ROOT}/references/product_snapshots/meditherapy_retinal_skinbooster_cream.json",
+            "source_sha256": "a69233ec07adb55ac676cdf62cf924e404f99947513f0bf9d072d1314e31b278",
+            "status": "VERIFIED_SOURCE",
+            "trusted_registry_path": "references/trusted_product_registry.json"
+          }
+        ],
+        "trusted_policy_match": true
+      },
+      "compliance_failures": [],
+      "creator": {
+        "audience_segment": "25-39_skincare_routine",
+        "follower_band": "20k-80k",
+        "handle": "demo_skin_diary_06",
+        "platform": "instagram",
+        "stable_creator_id": "demo_creator_06"
+      },
+      "evidence_failures": [
+        "MISSING_VALID_EVIDENCE:median_views"
+      ],
+      "evidence_ledger": [
+        {
+          "field": "signals.audience_fit",
+          "ready": true,
+          "reported_value": 0.74,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "5ecbc825ba5c16856edfdaf0abc5c6c41d0d8a9c508e34188239521dc7645663",
+              "evidence_id": "ev_demo_creator_06_audience_fit",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_06.json",
+              "source_sha256": "cae3fa3936be78833bf788387452bcf23373b8765df05a55bea6d3226c1f36a4",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_views",
+          "ready": false,
+          "reported_value": 48000,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "5d1dbce82e135ab816d7c6d1f5f9020b94000975fa77f0a349a5b4d226d82332",
+              "evidence_id": "ev_demo_creator_06_median_views",
+              "reason": "evidence expired",
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_06.json",
+              "source_sha256": "cae3fa3936be78833bf788387452bcf23373b8765df05a55bea6d3226c1f36a4",
+              "status": "EXPIRED"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_engagement_rate",
+          "ready": true,
+          "reported_value": 0.036,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "500a1d9762caaa327e52537b89b9cfd39fc3da299f194d0e017192c1f58cd70f",
+              "evidence_id": "ev_demo_creator_06_median_engagement_rate",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_06.json",
+              "source_sha256": "cae3fa3936be78833bf788387452bcf23373b8765df05a55bea6d3226c1f36a4",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.prior_experiments",
+          "ready": true,
+          "reported_value": 0,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+              "evidence_id": "ev_demo_creator_06_prior_experiments",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_06.json",
+              "source_sha256": "cae3fa3936be78833bf788387452bcf23373b8765df05a55bea6d3226c1f36a4",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        }
+      ],
+      "gate": "HOLD_EVIDENCE",
+      "gate_executed_before_priority": true,
+      "hook_id": "hook_routine_06",
+      "priority": null,
+      "stable_creator_id": "demo_creator_06"
+    },
+    {
+      "allocated_budget": 0,
+      "assignment": "NOT_ASSIGNED",
+      "budget_cap": 1100000,
+      "candidate_id": "demo_candidate_07",
+      "claim_id": "claim_retinal_usage",
+      "claim_ledger": {
+        "approved_at": "2026-01-15T09:00:00+09:00",
+        "approved_by": "seedledger_trusted_policy_owner_v1",
+        "claim_id": "claim_retinal_usage",
+        "normalized_claim_text": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다.",
+        "product_id": "meditherapy_retinal_skinbooster_cream",
+        "ready": true,
+        "sources": [
+          {
+            "content_digest": "44ea25dfc8f7ba46685a7c3ea40e6026287966b6a7ddde0b27d2014d0bfab66a",
+            "evidence_id": "ev_product_claim_retinal_usage",
+            "reason": null,
+            "source_label": "SeedLedger trusted bundled product-policy snapshot",
+            "source_ref": "${PLUGIN_ROOT}/references/product_snapshots/meditherapy_retinal_skinbooster_cream.json",
+            "source_sha256": "a69233ec07adb55ac676cdf62cf924e404f99947513f0bf9d072d1314e31b278",
+            "status": "VERIFIED_SOURCE",
+            "trusted_registry_path": "references/trusted_product_registry.json"
+          }
+        ],
+        "trusted_policy_match": true
+      },
+      "compliance_failures": [
+        "BLOCKED_EXPRESSION:MEDICAL_TREATMENT"
+      ],
+      "creator": {
+        "audience_segment": "25-39_skincare_routine",
+        "follower_band": "20k-80k",
+        "handle": "demo_skin_diary_07",
+        "platform": "instagram",
+        "stable_creator_id": "demo_creator_07"
+      },
+      "evidence_failures": [],
+      "evidence_ledger": [
+        {
+          "field": "signals.audience_fit",
+          "ready": true,
+          "reported_value": 0.88,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "e2819fbe22224ae04f453ed6e908e2f66e42d761b045db7c5f8b213411e68f9f",
+              "evidence_id": "ev_demo_creator_07_audience_fit",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_07.json",
+              "source_sha256": "0b8500d02aead31feab92eaae1297e4a2e0ba6e68cfa835124735785563e8e12",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_views",
+          "ready": true,
+          "reported_value": 39000,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "f1209245e37c7741cde83fe802f71e65480056593ea211fcff72ae48025bd754",
+              "evidence_id": "ev_demo_creator_07_median_views",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_07.json",
+              "source_sha256": "0b8500d02aead31feab92eaae1297e4a2e0ba6e68cfa835124735785563e8e12",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_engagement_rate",
+          "ready": true,
+          "reported_value": 0.05,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "0602d7c813c1f6e7351a5832730f29daf739674976caba8d9dd955be838d46ea",
+              "evidence_id": "ev_demo_creator_07_median_engagement_rate",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_07.json",
+              "source_sha256": "0b8500d02aead31feab92eaae1297e4a2e0ba6e68cfa835124735785563e8e12",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.prior_experiments",
+          "ready": true,
+          "reported_value": 0,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+              "evidence_id": "ev_demo_creator_07_prior_experiments",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_07.json",
+              "source_sha256": "0b8500d02aead31feab92eaae1297e4a2e0ba6e68cfa835124735785563e8e12",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        }
+      ],
+      "gate": "BLOCK_COMPLIANCE",
+      "gate_executed_before_priority": true,
+      "hook_id": "hook_routine_07",
+      "priority": null,
+      "stable_creator_id": "demo_creator_07"
+    },
+    {
+      "allocated_budget": 0,
+      "assignment": "NOT_ASSIGNED",
+      "budget_cap": 1000000,
+      "candidate_id": "demo_candidate_08",
+      "claim_id": "claim_retinal_usage",
+      "claim_ledger": {
+        "approved_at": "2026-01-15T09:00:00+09:00",
+        "approved_by": "seedledger_trusted_policy_owner_v1",
+        "claim_id": "claim_retinal_usage",
+        "normalized_claim_text": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다.",
+        "product_id": "meditherapy_retinal_skinbooster_cream",
+        "ready": true,
+        "sources": [
+          {
+            "content_digest": "44ea25dfc8f7ba46685a7c3ea40e6026287966b6a7ddde0b27d2014d0bfab66a",
+            "evidence_id": "ev_product_claim_retinal_usage",
+            "reason": null,
+            "source_label": "SeedLedger trusted bundled product-policy snapshot",
+            "source_ref": "${PLUGIN_ROOT}/references/product_snapshots/meditherapy_retinal_skinbooster_cream.json",
+            "source_sha256": "a69233ec07adb55ac676cdf62cf924e404f99947513f0bf9d072d1314e31b278",
+            "status": "VERIFIED_SOURCE",
+            "trusted_registry_path": "references/trusted_product_registry.json"
+          }
+        ],
+        "trusted_policy_match": true
+      },
+      "compliance_failures": [
+        "MISSING_PROMINENT_ECONOMIC_RELATIONSHIP_DISCLOSURE"
+      ],
+      "creator": {
+        "audience_segment": "25-39_skincare_routine",
+        "follower_band": "20k-80k",
+        "handle": "demo_skin_diary_08",
+        "platform": "instagram",
+        "stable_creator_id": "demo_creator_08"
+      },
+      "evidence_failures": [],
+      "evidence_ledger": [
+        {
+          "field": "signals.audience_fit",
+          "ready": true,
+          "reported_value": 0.76,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "342a441fd887344f92f3a0721cf4823f08939d247af7a611798b73d3b53a58b3",
+              "evidence_id": "ev_demo_creator_08_audience_fit",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_08.json",
+              "source_sha256": "e3b10deddb0ba620666a6962740a7f409998cd0da495c851385074222352a111",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_views",
+          "ready": true,
+          "reported_value": 51000,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "9c978dcb04837772fa07f07e3c1a8ccb8aa4b7bb175a9e96b8f1ccb0c71f474a",
+              "evidence_id": "ev_demo_creator_08_median_views",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_08.json",
+              "source_sha256": "e3b10deddb0ba620666a6962740a7f409998cd0da495c851385074222352a111",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.median_engagement_rate",
+          "ready": true,
+          "reported_value": 0.041,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "378e8baa3a4e8ecca71f21baed2159d4f49a3f570a639bb74443758a3c41cb51",
+              "evidence_id": "ev_demo_creator_08_median_engagement_rate",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_08.json",
+              "source_sha256": "e3b10deddb0ba620666a6962740a7f409998cd0da495c851385074222352a111",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        },
+        {
+          "field": "signals.prior_experiments",
+          "ready": true,
+          "reported_value": 1,
+          "sources": [
+            {
+              "captured_at": "2026-06-30T09:00:00+09:00",
+              "content_digest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+              "evidence_id": "ev_demo_creator_08_prior_experiments",
+              "reason": null,
+              "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_08.json",
+              "source_sha256": "e3b10deddb0ba620666a6962740a7f409998cd0da495c851385074222352a111",
+              "status": "SYNTHETIC_DEMO"
+            }
+          ]
+        }
+      ],
+      "gate": "BLOCK_COMPLIANCE",
+      "gate_executed_before_priority": true,
+      "hook_id": "hook_routine_08",
+      "priority": null,
+      "stable_creator_id": "demo_creator_08"
+    }
+  ],
+  "client_campaign_id": "demo_retinal_safe_routine_2026q3",
+  "decision_contract": {
+    "active_namespace_single_entropy_commit": true,
+    "append_only_memory_required_for_outcomes": true,
+    "caller_campaign_id_excluded_from_seed": true,
+    "commit_before_assignment_reveal": true,
+    "creator_file_path_sha_field_binding": true,
+    "new_experiment_requires_final_outcome_and_later_window": true,
+    "preflight_all_treatment_subsets_before_commit": true,
+    "presentation_only_metadata_excluded_from_fingerprint": true,
+    "prior_outcomes_modify_learning_priority": true,
+    "server_receipt_clock_bounds_outcome_window": true,
+    "simultaneous_largest_remainder_allocation": true,
+    "trusted_canonical_primary_metric": true,
+    "trusted_product_registry_claim_snapshot_binding": true,
+    "underpowered_never_claims": true
+  },
+  "decision_id": "decision_d6610c56151b2c5e",
+  "engine_version": "3.0.0",
+  "experiment_plan": {
+    "alpha": 0.05,
+    "assignment": {
+      "demo_creator_01": "WAITLIST_CONTROL",
+      "demo_creator_02": "SEED_NOW",
+      "demo_creator_03": "SEED_NOW",
+      "demo_creator_04": "WAITLIST_CONTROL",
+      "demo_creator_05": "SEED_NOW"
+    },
+    "attribution_window_days": 14,
+    "available_control_units": 2,
+    "available_treatment_units": 3,
+    "canonical_seed_digest": "20957f2e9cc6bf14943b108dc8d7384efd875471c43033f9d91b49a56dbfd7f6",
+    "claim_policy": "PILOT_ONLY_DO_NOT_CLAIM",
+    "control": "delayed-start waitlist",
+    "design": "prospective_randomized_waitlist_control",
+    "do_not_adjust_for": [
+      "post-treatment views",
+      "post-treatment engagement",
+      "attributed dashboard conversions"
+    ],
+    "estimand": "ITT difference in paid_order_event event rate",
+    "experiment_id": "experiment_4d91abd8f5802311",
+    "power": 0.8,
+    "power_status": "PILOT_ONLY_INSUFFICIENT_POWER",
+    "precommitted_exclusions": [
+      "duplicate stable_creator_id",
+      "pre-randomization opt-out"
+    ],
+    "primary_metric": "paid_order_event",
+    "randomization_unit": "stable_creator_id",
+    "required_units_per_arm_approximation": 883,
+    "treatment": "seed now with approved brief",
+    "window_end": "2026-07-24T03:00:00+00:00",
+    "window_start": "2026-07-10T12:00:00+09:00"
+  },
+  "input_digest": "b6e43487bf9ee521e995a13a9daa855d02923b6b77600392b832aff0bdb6070b",
+  "mode": "demo",
+  "outcome_claim_status": "PILOT_ONLY_DO_NOT_CLAIM",
+  "portfolio_status": "READY",
+  "prior_learning": {
+    "outcome_count": 0,
+    "status": "NO_PRIOR_OUTCOMES"
+  },
+  "product_id": "meditherapy_retinal_skinbooster_cream",
+  "randomization_preflight": {
+    "all_possible_treatment_subsets_feasible": true,
+    "eligible_units": 5,
+    "global_max_creator_share_cap": 1200000,
+    "lowest_effective_caps_for_possible_treatment": [
+      950000,
+      1000000,
+      1050000
+    ],
+    "lowest_effective_caps_sum": 3000000,
+    "minimum_cell_budget": 300000,
+    "possible_control_units": 2,
+    "possible_treatment_units": 3,
+    "reasons": [],
+    "status": "READY_FOR_COMMIT",
+    "total_budget": 3000000
+  },
+  "randomization_proof": {
+    "assignment_revealed": true,
+    "caller_campaign_id_excluded_from_seed": true,
+    "commitment_id": "DEMO_ONLY",
+    "entropy_commit": "DEMO_ONLY",
+    "entropy_reveal": "c7ae5376b1901e43622401f2faf70c12aae497354c6f01c55ab3c06aeb1d5ef1",
+    "presentation_only_metadata_excluded_from_fingerprint": true,
+    "randomization_namespace": {
+      "primary_metric": "paid_order_event",
+      "product_id": "meditherapy_retinal_skinbooster_cream",
+      "protocol": "seedledger-randomization-namespace-v1",
+      "randomization_namespace_id": "namespace_b2cc1d8661eeb40dbd4fa49f",
+      "stable_creator_ids": [
+        "demo_creator_01",
+        "demo_creator_02",
+        "demo_creator_03",
+        "demo_creator_04",
+        "demo_creator_05",
+        "demo_creator_06",
+        "demo_creator_07",
+        "demo_creator_08"
+      ],
+      "window_end": "2026-07-24T03:00:00+00:00",
+      "window_start": "2026-07-10T03:00:00+00:00"
+    },
+    "server_campaign_id": "demo_campaign_b6e43487bf9ee521",
+    "status": "DEMO_ONLY_REVEAL"
+  },
+  "schema_version": "2.0",
+  "stop_reasons": [],
+  "summary": {
+    "allocated_budget": 3000000,
+    "blocked_compliance_count": 2,
+    "candidate_count": 8,
+    "currency": "KRW",
+    "eligible_count": 5,
+    "held_evidence_count": 1,
+    "unallocated_budget": 0
+  },
+  "trusted_policy": {
+    "allowed_primary_metrics": [
+      "paid_order_event"
+    ],
+    "caller_cannot_override": true,
+    "product_id": "meditherapy_retinal_skinbooster_cream",
+    "registry_digest": "0de234bb72e2b81b32d137f778a31fe21c146faa000c7542c76da8de0b8af1a3",
+    "registry_path": "references/trusted_product_registry.json",
+    "registry_version": "1.0"
+  }
+}

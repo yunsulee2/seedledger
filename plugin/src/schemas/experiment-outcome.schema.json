@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.meditherapy.example/schemas/experiment-outcome.schema.json",
+  "title": "SeedLedger AX v3 final experiment outcome",
+  "type": "object",
+  "required": ["decision_id", "experiment_id", "measured_at", "metric_name", "measurement_source_uri", "measurement_source_sha256", "final", "arms"],
+  "additionalProperties": false,
+  "properties": {
+    "decision_id": {"type": "string", "minLength": 1},
+    "experiment_id": {"type": "string", "minLength": 1},
+    "measured_at": {"type": "string", "format": "date-time"},
+    "metric_name": {"enum": ["paid_order_event"]},
+    "measurement_source_uri": {"type": "string", "minLength": 1},
+    "measurement_source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "final": {"const": true},
+    "arms": {
+      "type": "object", "required": ["treatment", "control"], "additionalProperties": false,
+      "properties": {
+        "treatment": {"$ref": "#/$defs/arm"},
+        "control": {"$ref": "#/$defs/arm"}
+      }
+    }
+  },
+  "$defs": {
+    "arm": {"type": "object", "required": ["unit_ids", "events"], "additionalProperties": false, "properties": {"unit_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}, "events": {"type": "integer", "minimum": 0}}}
+  },
+  "x-runtime-cross-field-validator": "server.core.validate_outcome plus server.mcp_server.bind_outcome require a committed READY preregistration, exact assigned stable IDs and canonical metric, measured_at at/after both the caller-planned window_end and server_committed_at + attribution_window_days, actual server receipt after the server window, an allowed result file with matching SHA-256 and exact contents, and one final outcome only. The server clock prevents caller backdating only; SHA-256 proves submitted-file integrity only. Neither authenticates source/publisher or business truth."
+}

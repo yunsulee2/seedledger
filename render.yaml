@@ -1,0 +1,16 @@
+# Render Blueprint — 원클릭 배포 설정
+# Render 대시보드 → New → Blueprint → 이 저장소 선택하면 아래 설정이 자동 적용됩니다.
+services:
+  - type: web
+    name: seedledger-demo
+    runtime: python
+    plan: free
+    # 외부 패키지 없음(표준 라이브러리만). 빌드 단계는 형식상 통과용.
+    buildCommand: "python --version"
+    # 저장소 루트에서 실행 → app.py가 ../plugin/src 엔진을 import.
+    # Render가 주입하는 $PORT를 app.py가 읽어 0.0.0.0 바인딩한다.
+    startCommand: "python seeding-simulator/app.py"
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.6"

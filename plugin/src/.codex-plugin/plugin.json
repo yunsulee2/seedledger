@@ -1,0 +1,38 @@
+{
+  "name": "meditherapy-seedledger-ax",
+  "version": "3.0.0",
+  "description": "Trusted-policy-bound influencer seeding with commit-before-reveal randomization, invariant allocation, preregistered waitlist experiments, and append-only outcome memory.",
+  "author": {
+    "name": "Junho Lee"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "meditherapy",
+    "influencer-seeding",
+    "evidence-ledger",
+    "causal-experiment",
+    "decision-memory"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Meditherapy SeedLedger AX",
+    "shortDescription": "근거 없는 시딩 점수를 멈추고, 검증 가능한 다음 예산 결정을 만듭니다.",
+    "longDescription": "제품 주장·승인자·공식 도메인·snapshot SHA와 정확한 primary metric은 호출자가 아니라 번들 또는 접근통제된 trusted product registry가 결정합니다. 크리에이터 신호는 stable_creator_id·허용 경로의 실제 파일·SHA-256·수집시각에 결박합니다. 모든 무작위 treatment 조합의 예산 가능성을 COMMIT 전에 검사하고, 불가능하면 기록과 entropy 없이 멈춥니다. production preview는 배정을 숨기며, 최초 append-only COMMIT 뒤 서버 entropy로만 대기군과 순서 불변 예산을 공개합니다. 결과는 계획 창과 서버 접수시각 기준 창이 모두 끝난 뒤 파일 무결성과 배정 ID를 검증해 한 번 기록하고, 저검정력은 유의해도 주장하지 않습니다.",
+    "developerName": "Junho Lee",
+    "category": "Productivity",
+    "capabilities": [
+      "skills",
+      "mcp",
+      "local-code",
+      "append-only-write"
+    ],
+    "defaultPrompt": [
+      "실제 시딩 후보 파일을 검증하고 다음 예산 결정을 만들어줘.",
+      "근거·규제 게이트에서 탈락한 후보와 이유를 먼저 보여줘.",
+      "대기군 실험을 설계하고 검정력 부족이면 유의하더라도 주장하지 마.",
+      "기존 캠페인 seed를 다시 고르지 말고 이전 결과 메모리를 다음 결정에 반영해줘."
+    ],
+    "brandColor": "#5F2EEA"
+  }
+}

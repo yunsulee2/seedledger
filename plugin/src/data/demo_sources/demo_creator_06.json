@@ -1,0 +1,11 @@
+{
+  "captured_at": "2026-06-30T09:00:00+09:00",
+  "signals": {
+    "audience_fit": 0.74,
+    "median_engagement_rate": 0.036,
+    "median_views": 48000,
+    "prior_experiments": 0
+  },
+  "source_system": "synthetic_demo",
+  "stable_creator_id": "demo_creator_06"
+}

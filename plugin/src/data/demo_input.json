@@ -1,0 +1,994 @@
+{
+  "schema_version": "2.0",
+  "mode": "demo",
+  "as_of": "2026-07-10T12:00:00+09:00",
+  "demo_disclosure": "모든 creator ID와 성과값은 기능 재현을 위한 현실적 합성 입력이며 실제 계정·성과가 아니다. 공식 제품 주장 URL만 공개 실재 근거다.",
+  "campaign": {
+    "campaign_id": "demo_retinal_safe_routine_2026q3",
+    "product_id": "meditherapy_retinal_skinbooster_cream",
+    "product_name": "레티날 스킨부스터 크림",
+    "currency": "KRW",
+    "total_budget": 3000000,
+    "objective": "safe_learning_before_scale",
+    "primary_metric": "paid_order_event",
+    "attribution_window_days": 14,
+    "minimum_cell_budget": 300000,
+    "holdout_fraction": 0.4,
+    "max_creator_share": 0.4,
+    "priority_weights": {
+      "audience_fit": 0.4,
+      "delivery_signal": 0.35,
+      "learning_priority": 0.25
+    },
+    "normalization": {
+      "median_views_target": 50000,
+      "engagement_rate_target": 0.05
+    },
+    "experiment": {
+      "baseline_event_rate": 0.08,
+      "minimum_detectable_lift_absolute": 0.04,
+      "alpha": 0.05,
+      "power": 0.8,
+      "max_randomized_units": 100
+    },
+    "allowed_input_roots": [
+      "${PLUGIN_ROOT}/data/demo_sources"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "claim_retinal_usage",
+      "text": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다.",
+      "approved": true,
+      "evidence_ids": [
+        "ev_product_claim_retinal_usage"
+      ],
+      "product_id": "meditherapy_retinal_skinbooster_cream",
+      "approved_at": "2026-01-15T09:00:00+09:00",
+      "approved_by": "seedledger_trusted_policy_owner_v1"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev_product_claim_retinal_usage",
+      "subject_type": "product_claim",
+      "subject_id": "claim_retinal_usage",
+      "product_id": "meditherapy_retinal_skinbooster_cream",
+      "supports": [
+        "claim.text"
+      ],
+      "value": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다.",
+      "content_digest": "44ea25dfc8f7ba46685a7c3ea40e6026287966b6a7ddde0b27d2014d0bfab66a",
+      "source_type": "official_product_page",
+      "source_label": "SeedLedger trusted bundled product-policy snapshot",
+      "source_ref": "${PLUGIN_ROOT}/references/product_snapshots/meditherapy_retinal_skinbooster_cream.json",
+      "url": "https://m.meditherapy.co.kr/product/detail.html?product_no=2148",
+      "source_sha256": "a69233ec07adb55ac676cdf62cf924e404f99947513f0bf9d072d1314e31b278",
+      "captured_at": "2026-01-14T09:00:00+09:00",
+      "expires_at": null,
+      "synthetic": false
+    },
+    {
+      "evidence_id": "ev_demo_creator_01_audience_fit",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_01",
+      "product_id": null,
+      "supports": [
+        "signals.audience_fit"
+      ],
+      "value": 0.86,
+      "content_digest": "b2aa969b03b3bcd1a7aa48f0b8d311492dd9330242c76e7b4b0a8ad05898462f",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_01.json",
+      "url": null,
+      "source_sha256": "92e3fead2ed983a8f78b748079bedfdef1f3b30e8ebdc277092629c6c9bcb412",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_01_median_views",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_01",
+      "product_id": null,
+      "supports": [
+        "signals.median_views"
+      ],
+      "value": 42000,
+      "content_digest": "c18d4cbad6a778b727bac4c7572a747cf105ad959e684f3d3c123d3e4071a5ca",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_01.json",
+      "url": null,
+      "source_sha256": "92e3fead2ed983a8f78b748079bedfdef1f3b30e8ebdc277092629c6c9bcb412",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_01_median_engagement_rate",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_01",
+      "product_id": null,
+      "supports": [
+        "signals.median_engagement_rate"
+      ],
+      "value": 0.047,
+      "content_digest": "e5d3e87c0a26675ae12192390b2d51a0583a61dc00d0baad851976137544256f",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_01.json",
+      "url": null,
+      "source_sha256": "92e3fead2ed983a8f78b748079bedfdef1f3b30e8ebdc277092629c6c9bcb412",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_01_prior_experiments",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_01",
+      "product_id": null,
+      "supports": [
+        "signals.prior_experiments"
+      ],
+      "value": 0,
+      "content_digest": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_01.json",
+      "url": null,
+      "source_sha256": "92e3fead2ed983a8f78b748079bedfdef1f3b30e8ebdc277092629c6c9bcb412",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_02_audience_fit",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_02",
+      "product_id": null,
+      "supports": [
+        "signals.audience_fit"
+      ],
+      "value": 0.78,
+      "content_digest": "5ee92f21d3c61bf71992119e116c4770aafb5a14f78c0516037dd41f8f6746f8",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_02.json",
+      "url": null,
+      "source_sha256": "8b661aee22b5c32bd994fcd8b3c3d13e9c6a0dabf1451f67de06a1b513fc9a88",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_02_median_views",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_02",
+      "product_id": null,
+      "supports": [
+        "signals.median_views"
+      ],
+      "value": 56000,
+      "content_digest": "773993ea80e1a14d8548a3cd53c8ec53313b7a034c0e47d0e8153dfaeebe1751",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_02.json",
+      "url": null,
+      "source_sha256": "8b661aee22b5c32bd994fcd8b3c3d13e9c6a0dabf1451f67de06a1b513fc9a88",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_02_median_engagement_rate",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_02",
+      "product_id": null,
+      "supports": [
+        "signals.median_engagement_rate"
+      ],
+      "value": 0.038,
+      "content_digest": "338dce916713a6860dc508ab3311a09eeea0e745621b8872e246f1c7073c7641",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_02.json",
+      "url": null,
+      "source_sha256": "8b661aee22b5c32bd994fcd8b3c3d13e9c6a0dabf1451f67de06a1b513fc9a88",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_02_prior_experiments",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_02",
+      "product_id": null,
+      "supports": [
+        "signals.prior_experiments"
+      ],
+      "value": 1,
+      "content_digest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_02.json",
+      "url": null,
+      "source_sha256": "8b661aee22b5c32bd994fcd8b3c3d13e9c6a0dabf1451f67de06a1b513fc9a88",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_03_audience_fit",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_03",
+      "product_id": null,
+      "supports": [
+        "signals.audience_fit"
+      ],
+      "value": 0.91,
+      "content_digest": "57d11d85094fc3ae6eb63609b29714b7e76feb15342e6c999cbb5433806c6834",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_03.json",
+      "url": null,
+      "source_sha256": "840fc98f8dc406e67fa741b3c009dc380621f90d0e3d0769b2130f793192f2f9",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_03_median_views",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_03",
+      "product_id": null,
+      "supports": [
+        "signals.median_views"
+      ],
+      "value": 30000,
+      "content_digest": "891937cb335016e9c7074c3781dcb1364e0c660733a8889bbeae83e6aa759be6",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_03.json",
+      "url": null,
+      "source_sha256": "840fc98f8dc406e67fa741b3c009dc380621f90d0e3d0769b2130f793192f2f9",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_03_median_engagement_rate",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_03",
+      "product_id": null,
+      "supports": [
+        "signals.median_engagement_rate"
+      ],
+      "value": 0.054,
+      "content_digest": "abf94164a33de5369703cbfd787f8e95e143218259c53c14ff45dd0f869af273",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_03.json",
+      "url": null,
+      "source_sha256": "840fc98f8dc406e67fa741b3c009dc380621f90d0e3d0769b2130f793192f2f9",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_03_prior_experiments",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_03",
+      "product_id": null,
+      "supports": [
+        "signals.prior_experiments"
+      ],
+      "value": 0,
+      "content_digest": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_03.json",
+      "url": null,
+      "source_sha256": "840fc98f8dc406e67fa741b3c009dc380621f90d0e3d0769b2130f793192f2f9",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_04_audience_fit",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_04",
+      "product_id": null,
+      "supports": [
+        "signals.audience_fit"
+      ],
+      "value": 0.7,
+      "content_digest": "973b372a514f91db8219fef585cdf81b09196afd7948f5fb1e29c2016dd995a0",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_04.json",
+      "url": null,
+      "source_sha256": "f0da5c5edefd71535f6c5fe9c4e047f7dc7d8ac040d083299a31dd904affced9",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_04_median_views",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_04",
+      "product_id": null,
+      "supports": [
+        "signals.median_views"
+      ],
+      "value": 67000,
+      "content_digest": "79017df6ed7a84714097b53176d77f17f3d91ca6549d75601ae1230c37f6803a",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_04.json",
+      "url": null,
+      "source_sha256": "f0da5c5edefd71535f6c5fe9c4e047f7dc7d8ac040d083299a31dd904affced9",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_04_median_engagement_rate",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_04",
+      "product_id": null,
+      "supports": [
+        "signals.median_engagement_rate"
+      ],
+      "value": 0.031,
+      "content_digest": "8d6950541bdd0a9256359a44dbd25e3e079278d00d3ac8a37fdf7f1a720bd3f0",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_04.json",
+      "url": null,
+      "source_sha256": "f0da5c5edefd71535f6c5fe9c4e047f7dc7d8ac040d083299a31dd904affced9",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_04_prior_experiments",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_04",
+      "product_id": null,
+      "supports": [
+        "signals.prior_experiments"
+      ],
+      "value": 2,
+      "content_digest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_04.json",
+      "url": null,
+      "source_sha256": "f0da5c5edefd71535f6c5fe9c4e047f7dc7d8ac040d083299a31dd904affced9",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_05_audience_fit",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_05",
+      "product_id": null,
+      "supports": [
+        "signals.audience_fit"
+      ],
+      "value": 0.82,
+      "content_digest": "5bcccbeaf5d2a2118d29892cbe54534cecba8f031e0c9333632281250d7cf5f5",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_05.json",
+      "url": null,
+      "source_sha256": "e172bfafe2aaeaa4f09f4e5c6bdfe16284d06bda87865f562cd34f2c33921dd9",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_05_median_views",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_05",
+      "product_id": null,
+      "supports": [
+        "signals.median_views"
+      ],
+      "value": 36000,
+      "content_digest": "55ae5ae5323b351f78b215b8082ab5450d982f174c42b2a2a1f1ee5d89b7736b",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_05.json",
+      "url": null,
+      "source_sha256": "e172bfafe2aaeaa4f09f4e5c6bdfe16284d06bda87865f562cd34f2c33921dd9",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_05_median_engagement_rate",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_05",
+      "product_id": null,
+      "supports": [
+        "signals.median_engagement_rate"
+      ],
+      "value": 0.044,
+      "content_digest": "f36a27b2e51e90c9123b452bea2c3fbefb5e89037d4119d7a43875038d09e857",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_05.json",
+      "url": null,
+      "source_sha256": "e172bfafe2aaeaa4f09f4e5c6bdfe16284d06bda87865f562cd34f2c33921dd9",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_05_prior_experiments",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_05",
+      "product_id": null,
+      "supports": [
+        "signals.prior_experiments"
+      ],
+      "value": 1,
+      "content_digest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_05.json",
+      "url": null,
+      "source_sha256": "e172bfafe2aaeaa4f09f4e5c6bdfe16284d06bda87865f562cd34f2c33921dd9",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_06_audience_fit",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_06",
+      "product_id": null,
+      "supports": [
+        "signals.audience_fit"
+      ],
+      "value": 0.74,
+      "content_digest": "5ecbc825ba5c16856edfdaf0abc5c6c41d0d8a9c508e34188239521dc7645663",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_06.json",
+      "url": null,
+      "source_sha256": "cae3fa3936be78833bf788387452bcf23373b8765df05a55bea6d3226c1f36a4",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_06_median_views",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_06",
+      "product_id": null,
+      "supports": [
+        "signals.median_views"
+      ],
+      "value": 48000,
+      "content_digest": "5d1dbce82e135ab816d7c6d1f5f9020b94000975fa77f0a349a5b4d226d82332",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_06.json",
+      "url": null,
+      "source_sha256": "cae3fa3936be78833bf788387452bcf23373b8765df05a55bea6d3226c1f36a4",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-07-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_06_median_engagement_rate",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_06",
+      "product_id": null,
+      "supports": [
+        "signals.median_engagement_rate"
+      ],
+      "value": 0.036,
+      "content_digest": "500a1d9762caaa327e52537b89b9cfd39fc3da299f194d0e017192c1f58cd70f",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_06.json",
+      "url": null,
+      "source_sha256": "cae3fa3936be78833bf788387452bcf23373b8765df05a55bea6d3226c1f36a4",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_06_prior_experiments",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_06",
+      "product_id": null,
+      "supports": [
+        "signals.prior_experiments"
+      ],
+      "value": 0,
+      "content_digest": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_06.json",
+      "url": null,
+      "source_sha256": "cae3fa3936be78833bf788387452bcf23373b8765df05a55bea6d3226c1f36a4",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_07_audience_fit",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_07",
+      "product_id": null,
+      "supports": [
+        "signals.audience_fit"
+      ],
+      "value": 0.88,
+      "content_digest": "e2819fbe22224ae04f453ed6e908e2f66e42d761b045db7c5f8b213411e68f9f",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_07.json",
+      "url": null,
+      "source_sha256": "0b8500d02aead31feab92eaae1297e4a2e0ba6e68cfa835124735785563e8e12",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_07_median_views",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_07",
+      "product_id": null,
+      "supports": [
+        "signals.median_views"
+      ],
+      "value": 39000,
+      "content_digest": "f1209245e37c7741cde83fe802f71e65480056593ea211fcff72ae48025bd754",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_07.json",
+      "url": null,
+      "source_sha256": "0b8500d02aead31feab92eaae1297e4a2e0ba6e68cfa835124735785563e8e12",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_07_median_engagement_rate",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_07",
+      "product_id": null,
+      "supports": [
+        "signals.median_engagement_rate"
+      ],
+      "value": 0.05,
+      "content_digest": "0602d7c813c1f6e7351a5832730f29daf739674976caba8d9dd955be838d46ea",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_07.json",
+      "url": null,
+      "source_sha256": "0b8500d02aead31feab92eaae1297e4a2e0ba6e68cfa835124735785563e8e12",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_07_prior_experiments",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_07",
+      "product_id": null,
+      "supports": [
+        "signals.prior_experiments"
+      ],
+      "value": 0,
+      "content_digest": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_07.json",
+      "url": null,
+      "source_sha256": "0b8500d02aead31feab92eaae1297e4a2e0ba6e68cfa835124735785563e8e12",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_08_audience_fit",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_08",
+      "product_id": null,
+      "supports": [
+        "signals.audience_fit"
+      ],
+      "value": 0.76,
+      "content_digest": "342a441fd887344f92f3a0721cf4823f08939d247af7a611798b73d3b53a58b3",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_08.json",
+      "url": null,
+      "source_sha256": "e3b10deddb0ba620666a6962740a7f409998cd0da495c851385074222352a111",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_08_median_views",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_08",
+      "product_id": null,
+      "supports": [
+        "signals.median_views"
+      ],
+      "value": 51000,
+      "content_digest": "9c978dcb04837772fa07f07e3c1a8ccb8aa4b7bb175a9e96b8f1ccb0c71f474a",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_08.json",
+      "url": null,
+      "source_sha256": "e3b10deddb0ba620666a6962740a7f409998cd0da495c851385074222352a111",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_08_median_engagement_rate",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_08",
+      "product_id": null,
+      "supports": [
+        "signals.median_engagement_rate"
+      ],
+      "value": 0.041,
+      "content_digest": "378e8baa3a4e8ecca71f21baed2159d4f49a3f570a639bb74443758a3c41cb51",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_08.json",
+      "url": null,
+      "source_sha256": "e3b10deddb0ba620666a6962740a7f409998cd0da495c851385074222352a111",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "ev_demo_creator_08_prior_experiments",
+      "subject_type": "creator",
+      "subject_id": "demo_creator_08",
+      "product_id": null,
+      "supports": [
+        "signals.prior_experiments"
+      ],
+      "value": 1,
+      "content_digest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "source_type": "synthetic_demo",
+      "source_label": "합성 데모 export; 실제 계정·성과 아님",
+      "source_ref": "${PLUGIN_ROOT}/data/demo_sources/demo_creator_08.json",
+      "url": null,
+      "source_sha256": "e3b10deddb0ba620666a6962740a7f409998cd0da495c851385074222352a111",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": true
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "demo_candidate_01",
+      "creator": {
+        "platform": "instagram",
+        "handle": "demo_skin_diary_01",
+        "follower_band": "20k-80k",
+        "audience_segment": "25-39_skincare_routine",
+        "stable_creator_id": "demo_creator_01"
+      },
+      "proposal": {
+        "hook_id": "hook_routine_01",
+        "hook_text": "레티날을 저녁 루틴에 안전하게 넣는 순서",
+        "claim_id": "claim_retinal_usage",
+        "draft_caption": "제품을 제공받은 광고입니다. 저녁 루틴에 사용하고 아침에는 자외선 차단제를 챙겨요.",
+        "commercial_relationship": "gifted",
+        "disclosure_text": "제품을 제공받은 광고입니다."
+      },
+      "signals": {
+        "audience_fit": 0.86,
+        "median_views": 42000,
+        "median_engagement_rate": 0.047,
+        "prior_experiments": 0
+      },
+      "signal_evidence": {
+        "audience_fit": [
+          "ev_demo_creator_01_audience_fit"
+        ],
+        "median_views": [
+          "ev_demo_creator_01_median_views"
+        ],
+        "median_engagement_rate": [
+          "ev_demo_creator_01_median_engagement_rate"
+        ],
+        "prior_experiments": [
+          "ev_demo_creator_01_prior_experiments"
+        ]
+      },
+      "budget_cap": 1100000
+    },
+    {
+      "candidate_id": "demo_candidate_02",
+      "creator": {
+        "platform": "instagram",
+        "handle": "demo_skin_diary_02",
+        "follower_band": "20k-80k",
+        "audience_segment": "25-39_skincare_routine",
+        "stable_creator_id": "demo_creator_02"
+      },
+      "proposal": {
+        "hook_id": "hook_routine_02",
+        "hook_text": "레티날을 저녁 루틴에 안전하게 넣는 순서",
+        "claim_id": "claim_retinal_usage",
+        "draft_caption": "제품을 제공받은 광고입니다. 저녁 루틴에 사용하고 아침에는 자외선 차단제를 챙겨요.",
+        "commercial_relationship": "gifted",
+        "disclosure_text": "제품을 제공받은 광고입니다."
+      },
+      "signals": {
+        "audience_fit": 0.78,
+        "median_views": 56000,
+        "median_engagement_rate": 0.038,
+        "prior_experiments": 1
+      },
+      "signal_evidence": {
+        "audience_fit": [
+          "ev_demo_creator_02_audience_fit"
+        ],
+        "median_views": [
+          "ev_demo_creator_02_median_views"
+        ],
+        "median_engagement_rate": [
+          "ev_demo_creator_02_median_engagement_rate"
+        ],
+        "prior_experiments": [
+          "ev_demo_creator_02_prior_experiments"
+        ]
+      },
+      "budget_cap": 1050000
+    },
+    {
+      "candidate_id": "demo_candidate_03",
+      "creator": {
+        "platform": "instagram",
+        "handle": "demo_skin_diary_03",
+        "follower_band": "20k-80k",
+        "audience_segment": "25-39_skincare_routine",
+        "stable_creator_id": "demo_creator_03"
+      },
+      "proposal": {
+        "hook_id": "hook_routine_03",
+        "hook_text": "레티날을 저녁 루틴에 안전하게 넣는 순서",
+        "claim_id": "claim_retinal_usage",
+        "draft_caption": "제품을 제공받은 광고입니다. 저녁 루틴에 사용하고 아침에는 자외선 차단제를 챙겨요.",
+        "commercial_relationship": "gifted",
+        "disclosure_text": "제품을 제공받은 광고입니다."
+      },
+      "signals": {
+        "audience_fit": 0.91,
+        "median_views": 30000,
+        "median_engagement_rate": 0.054,
+        "prior_experiments": 0
+      },
+      "signal_evidence": {
+        "audience_fit": [
+          "ev_demo_creator_03_audience_fit"
+        ],
+        "median_views": [
+          "ev_demo_creator_03_median_views"
+        ],
+        "median_engagement_rate": [
+          "ev_demo_creator_03_median_engagement_rate"
+        ],
+        "prior_experiments": [
+          "ev_demo_creator_03_prior_experiments"
+        ]
+      },
+      "budget_cap": 1200000
+    },
+    {
+      "candidate_id": "demo_candidate_04",
+      "creator": {
+        "platform": "instagram",
+        "handle": "demo_skin_diary_04",
+        "follower_band": "20k-80k",
+        "audience_segment": "25-39_skincare_routine",
+        "stable_creator_id": "demo_creator_04"
+      },
+      "proposal": {
+        "hook_id": "hook_routine_04",
+        "hook_text": "레티날을 저녁 루틴에 안전하게 넣는 순서",
+        "claim_id": "claim_retinal_usage",
+        "draft_caption": "제품을 제공받은 광고입니다. 저녁 루틴에 사용하고 아침에는 자외선 차단제를 챙겨요.",
+        "commercial_relationship": "gifted",
+        "disclosure_text": "제품을 제공받은 광고입니다."
+      },
+      "signals": {
+        "audience_fit": 0.7,
+        "median_views": 67000,
+        "median_engagement_rate": 0.031,
+        "prior_experiments": 2
+      },
+      "signal_evidence": {
+        "audience_fit": [
+          "ev_demo_creator_04_audience_fit"
+        ],
+        "median_views": [
+          "ev_demo_creator_04_median_views"
+        ],
+        "median_engagement_rate": [
+          "ev_demo_creator_04_median_engagement_rate"
+        ],
+        "prior_experiments": [
+          "ev_demo_creator_04_prior_experiments"
+        ]
+      },
+      "budget_cap": 950000
+    },
+    {
+      "candidate_id": "demo_candidate_05",
+      "creator": {
+        "platform": "instagram",
+        "handle": "demo_skin_diary_05",
+        "follower_band": "20k-80k",
+        "audience_segment": "25-39_skincare_routine",
+        "stable_creator_id": "demo_creator_05"
+      },
+      "proposal": {
+        "hook_id": "hook_routine_05",
+        "hook_text": "레티날을 저녁 루틴에 안전하게 넣는 순서",
+        "claim_id": "claim_retinal_usage",
+        "draft_caption": "제품을 제공받은 광고입니다. 저녁 루틴에 사용하고 아침에는 자외선 차단제를 챙겨요.",
+        "commercial_relationship": "gifted",
+        "disclosure_text": "제품을 제공받은 광고입니다."
+      },
+      "signals": {
+        "audience_fit": 0.82,
+        "median_views": 36000,
+        "median_engagement_rate": 0.044,
+        "prior_experiments": 1
+      },
+      "signal_evidence": {
+        "audience_fit": [
+          "ev_demo_creator_05_audience_fit"
+        ],
+        "median_views": [
+          "ev_demo_creator_05_median_views"
+        ],
+        "median_engagement_rate": [
+          "ev_demo_creator_05_median_engagement_rate"
+        ],
+        "prior_experiments": [
+          "ev_demo_creator_05_prior_experiments"
+        ]
+      },
+      "budget_cap": 1000000
+    },
+    {
+      "candidate_id": "demo_candidate_06",
+      "creator": {
+        "platform": "instagram",
+        "handle": "demo_skin_diary_06",
+        "follower_band": "20k-80k",
+        "audience_segment": "25-39_skincare_routine",
+        "stable_creator_id": "demo_creator_06"
+      },
+      "proposal": {
+        "hook_id": "hook_routine_06",
+        "hook_text": "레티날을 저녁 루틴에 안전하게 넣는 순서",
+        "claim_id": "claim_retinal_usage",
+        "draft_caption": "제품을 제공받은 광고입니다. 저녁 루틴에 사용하고 아침에는 자외선 차단제를 챙겨요.",
+        "commercial_relationship": "gifted",
+        "disclosure_text": "제품을 제공받은 광고입니다."
+      },
+      "signals": {
+        "audience_fit": 0.74,
+        "median_views": 48000,
+        "median_engagement_rate": 0.036,
+        "prior_experiments": 0
+      },
+      "signal_evidence": {
+        "audience_fit": [
+          "ev_demo_creator_06_audience_fit"
+        ],
+        "median_views": [
+          "ev_demo_creator_06_median_views"
+        ],
+        "median_engagement_rate": [
+          "ev_demo_creator_06_median_engagement_rate"
+        ],
+        "prior_experiments": [
+          "ev_demo_creator_06_prior_experiments"
+        ]
+      },
+      "budget_cap": 900000
+    },
+    {
+      "candidate_id": "demo_candidate_07",
+      "creator": {
+        "platform": "instagram",
+        "handle": "demo_skin_diary_07",
+        "follower_band": "20k-80k",
+        "audience_segment": "25-39_skincare_routine",
+        "stable_creator_id": "demo_creator_07"
+      },
+      "proposal": {
+        "hook_id": "hook_routine_07",
+        "hook_text": "레티날을 저녁 루틴에 안전하게 넣는 순서",
+        "claim_id": "claim_retinal_usage",
+        "draft_caption": "제품을 제공받은 광고입니다. 피부 트러블을 완치하는 레티날 크림입니다.",
+        "commercial_relationship": "gifted",
+        "disclosure_text": "제품을 제공받은 광고입니다."
+      },
+      "signals": {
+        "audience_fit": 0.88,
+        "median_views": 39000,
+        "median_engagement_rate": 0.05,
+        "prior_experiments": 0
+      },
+      "signal_evidence": {
+        "audience_fit": [
+          "ev_demo_creator_07_audience_fit"
+        ],
+        "median_views": [
+          "ev_demo_creator_07_median_views"
+        ],
+        "median_engagement_rate": [
+          "ev_demo_creator_07_median_engagement_rate"
+        ],
+        "prior_experiments": [
+          "ev_demo_creator_07_prior_experiments"
+        ]
+      },
+      "budget_cap": 1100000
+    },
+    {
+      "candidate_id": "demo_candidate_08",
+      "creator": {
+        "platform": "instagram",
+        "handle": "demo_skin_diary_08",
+        "follower_band": "20k-80k",
+        "audience_segment": "25-39_skincare_routine",
+        "stable_creator_id": "demo_creator_08"
+      },
+      "proposal": {
+        "hook_id": "hook_routine_08",
+        "hook_text": "레티날을 저녁 루틴에 안전하게 넣는 순서",
+        "claim_id": "claim_retinal_usage",
+        "draft_caption": "저녁 루틴에 사용하고 아침에는 자외선 차단제를 챙겨요.",
+        "commercial_relationship": "gifted",
+        "disclosure_text": "좋아서 자발적으로 소개합니다."
+      },
+      "signals": {
+        "audience_fit": 0.76,
+        "median_views": 51000,
+        "median_engagement_rate": 0.041,
+        "prior_experiments": 1
+      },
+      "signal_evidence": {
+        "audience_fit": [
+          "ev_demo_creator_08_audience_fit"
+        ],
+        "median_views": [
+          "ev_demo_creator_08_median_views"
+        ],
+        "median_engagement_rate": [
+          "ev_demo_creator_08_median_engagement_rate"
+        ],
+        "prior_experiments": [
+          "ev_demo_creator_08_prior_experiments"
+        ]
+      },
+      "budget_cap": 1000000
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+.vercel/
+# 데모 실행 시 생성되는 시뮬레이션 산출물·상태
+seeding-simulator/sim_out/
+plugin/src/data/state/*
+!plugin/src/data/state/.gitkeep

@@ -1,0 +1,11 @@
+{
+  "captured_at": "2026-06-30T09:00:00+09:00",
+  "signals": {
+    "audience_fit": 0.86,
+    "median_engagement_rate": 0.047,
+    "median_views": 42000,
+    "prior_experiments": 0
+  },
+  "source_system": "held_out_fixture_not_real",
+  "stable_creator_id": "holdout_alpha"
+}

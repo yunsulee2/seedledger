@@ -1,0 +1,46 @@
+{
+  "probed_at": "2026-07-10T03:24:27.277003+00:00",
+  "note": "Reachability does not prove a candidate metric or causal effect.",
+  "results": [
+    {
+      "source_id": "MEDITHERAPY_BRAND",
+      "url": "https://meditherapy.co.kr/company.html",
+      "status": 200,
+      "final_url": "https://meditherapy.co.kr/company.html",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "source_id": "MEDITHERAPY_RETINAL_PRODUCT",
+      "url": "https://m.meditherapy.co.kr/product/detail.html?product_no=2148",
+      "status": 200,
+      "final_url": "https://m.meditherapy.co.kr/product/detail.html?product_no=2148",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "source_id": "MFDS_COSMETICS_AD_GUIDE",
+      "url": "https://www.mfds.go.kr/brd/m_1060/view.do?company_cd=&company_nm=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&page=10&seq=15456&srchFr=&srchTo=&srchTp=&srchWord=",
+      "status": 200,
+      "final_url": "https://www.mfds.go.kr/brd/m_1060/view.do?company_cd=&company_nm=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&page=10&seq=15456&srchFr=&srchTo=&srchTp=&srchWord=",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "source_id": "KFTC_ENDORSEMENT_DISCLOSURE",
+      "url": "https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=6&key=20&nttSn=9048&pageIndex=3&pageUnit=10&searchCnd=all",
+      "status": 200,
+      "final_url": "https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=6&key=20&nttSn=9048&pageIndex=3&pageUnit=10&searchCnd=all",
+      "reachable": true,
+      "error": null
+    },
+    {
+      "source_id": "GOOGLE_CONVERSION_LIFT",
+      "url": "https://support.google.com/google-ads/answer/14102450?hl=en",
+      "status": 200,
+      "final_url": "https://support.google.com/google-ads/answer/14102450?hl=en",
+      "reachable": true,
+      "error": null
+    }
+  ]
+}

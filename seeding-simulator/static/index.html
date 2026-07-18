@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메디테라피 시딩 시뮬레이터 · SeedLedger</title>
+<style>
+:root{
+  color-scheme: dark;
+  --page:#0d0d0d; --surface:#1a1a19; --surface-2:#232322;
+  --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,.10);
+  --treat:#3987e5; --ctrl:#00a300; --ctrl-line:#12b012;
+  --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --crit:#d03b3b;
+  --accent:#3987e5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo",sans-serif;font-size:14px;line-height:1.55;padding-bottom:80px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:14px 0;margin-bottom:24px}
+.top .wrap{display:flex;align-items:center;gap:14px}
+.logo{font-weight:700;font-size:16px}
+.logo em{font-style:normal;color:var(--treat)}
+.badge-live{font-size:11px;color:var(--ink-2);border:1px solid var(--border);border-radius:20px;padding:3px 10px;white-space:nowrap}
+.badge-live b{color:var(--good)}
+.spacer{flex:1}
+.simclock{font-size:12px;color:var(--ink-2);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 12px;white-space:nowrap}
+.simclock b{color:var(--ink);font-weight:600}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:8px;font-size:13px}
+.btn{background:var(--accent);color:#fff;font-weight:600;padding:10px 18px;font-size:14px}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{background:var(--surface-2);color:var(--muted);cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--ink-2);border:1px solid var(--border);padding:6px 12px}
+.btn-ghost:hover{background:var(--surface-2);color:var(--ink)}
+.btn-time{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);padding:8px 14px;font-weight:600}
+.btn-time:hover{border-color:var(--treat)}
+.btn-time:disabled{color:var(--muted);cursor:not-allowed;border-color:var(--border)}
+
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.step-chip{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:20px;border:1px solid var(--border);color:var(--muted);font-size:12.5px;background:var(--surface)}
+.step-chip .n{width:18px;height:18px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.step-chip.done{color:var(--ink-2);border-color:rgba(12,163,12,.35)}
+.step-chip.done .n{background:var(--good);color:#fff}
+.step-chip.active{color:var(--ink);border-color:var(--treat);background:rgba(57,135,229,.10)}
+.step-chip.active .n{background:var(--treat);color:#fff}
+
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:22px}
+section.card.locked{opacity:.38;pointer-events:none}
+.card h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.card h2 .stepno{font-size:11px;font-weight:700;color:var(--treat);border:1px solid rgba(57,135,229,.4);border-radius:6px;padding:1px 7px;letter-spacing:.4px}
+.card .sub{color:var(--muted);font-size:12.5px;margin-bottom:18px}
+.cta-row{margin-top:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cta-note{color:var(--muted);font-size:12px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.tile{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.tile .lbl{font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.tile .val{font-size:19px;font-weight:650}
+.tile .val small{font-size:12px;color:var(--ink-2);font-weight:400;margin-left:2px}
+.tile .delta{font-size:11.5px;margin-top:2px;color:var(--ink-2)}
+.tile.t-good .val{color:var(--good)} .tile.t-warn .val{color:var(--warn)} .tile.t-crit .val{color:var(--crit)}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11.5px;color:var(--muted);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--baseline);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--grid);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+.crname{font-weight:600}
+.crname .hd{color:var(--muted);font-weight:400;font-size:12px;margin-left:6px}
+.scroll-x{overflow-x:auto}
+
+.gate-pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 9px}
+.gate-ELIGIBLE{color:var(--good);background:rgba(12,163,12,.12)}
+.gate-HOLD_EVIDENCE{color:var(--warn);background:rgba(250,178,25,.12)}
+.gate-BLOCK_COMPLIANCE{color:var(--crit);background:rgba(208,59,59,.14)}
+.arm-pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 9px}
+.coupon{display:inline-block;font-size:10.5px;font-weight:700;color:var(--warn);background:rgba(250,178,25,.1);border:1px solid rgba(250,178,25,.3);border-radius:5px;padding:1px 7px;margin-left:6px;font-family:ui-monospace,Menlo,monospace;vertical-align:1px}
+.arm-SEED_NOW{color:var(--treat);background:rgba(57,135,229,.14)}
+.arm-WAITLIST_CONTROL{color:var(--ctrl-line);background:rgba(18,176,18,.12)}
+
+.gate-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.gate-card{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.gate-card .head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.gate-card .caption{font-size:12.5px;color:var(--ink-2);background:var(--surface);border-radius:8px;padding:9px 11px;margin:8px 0}
+.gate-card .caption mark{background:rgba(208,59,59,.25);color:#ff9a9a;border-radius:3px;padding:0 3px;font-weight:700}
+.gate-card .why{font-size:12px;color:var(--muted)}
+.gate-card .why li{margin-left:16px;margin-top:3px}
+.gate-card.g-block{border-color:rgba(208,59,59,.35)}
+.gate-card.g-hold{border-color:rgba(250,178,25,.3)}
+
+.tester{margin-top:22px;background:var(--surface-2);border:1px dashed var(--baseline);border-radius:10px;padding:16px}
+.tester h3{font-size:13.5px;margin-bottom:4px}
+.tester p{font-size:12px;color:var(--muted);margin-bottom:10px}
+.tester textarea,.tester input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--ink);font-family:inherit;font-size:13px;padding:9px 11px;margin-bottom:8px;resize:vertical}
+.tester textarea:focus,.tester input:focus{outline:none;border-color:var(--treat)}
+.t-result{margin-top:10px;border-radius:8px;padding:11px 13px;font-size:13px;display:none}
+.t-result.ok{display:block;background:rgba(12,163,12,.1);color:var(--good);border:1px solid rgba(12,163,12,.3)}
+.t-result.bad{display:block;background:rgba(208,59,59,.1);color:#ff9a9a;border:1px solid rgba(208,59,59,.3)}
+.t-result ul{margin:4px 0 0 16px;color:var(--ink-2)}
+
+.commit-box{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.hashcard{flex:1;min-width:240px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.hashcard .lbl{font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.hashcard code{font-size:12px;color:var(--ink-2);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.arms{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.arms{grid-template-columns:1fr}}
+.armbox{border:1px solid var(--border);border-radius:12px;padding:16px}
+.armbox.treat{border-color:rgba(57,135,229,.4);background:rgba(57,135,229,.05)}
+.armbox.ctrl{border-color:rgba(18,176,18,.3);background:rgba(18,176,18,.04)}
+.armbox h3{font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.armbox .cnt{font-size:12px;color:var(--muted);margin-bottom:12px}
+.brow{margin-bottom:12px}
+.brow .who{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px}
+.brow .who b{font-weight:600}
+.brow .who span{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.brow .bar{height:14px;background:var(--surface-2);border-radius:4px 4px 4px 4px;position:relative;overflow:hidden}
+.brow .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--treat);border-radius:0 4px 4px 0}
+.ctrl-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--grid);font-size:13px}
+.ctrl-item:last-child{border-bottom:none}
+.ctrl-item .note{color:var(--muted);font-size:12px}
+.pilot-note{margin-top:16px;border:1px solid rgba(250,178,25,.35);background:rgba(250,178,25,.07);border-radius:10px;padding:12px 15px;font-size:12.5px;color:var(--ink-2)}
+.pilot-note b{color:var(--warn)}
+.banner-ops{display:flex;align-items:center;gap:10px;border:1px solid rgba(57,135,229,.4);background:rgba(57,135,229,.08);border-radius:10px;padding:11px 15px;font-size:13px;color:var(--ink);margin-bottom:16px}
+.banner-ops .tag{font-size:10.5px;font-weight:700;color:var(--treat);border:1px solid rgba(57,135,229,.5);border-radius:5px;padding:1px 7px;white-space:nowrap}
+
+.timebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.dayind{font-size:15px;font-weight:700;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:8px 14px}
+.dayind small{color:var(--muted);font-weight:400;font-size:11.5px;margin-left:6px}
+.progress{flex:1;min-width:120px;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--treat);border-radius:3px}
+
+.dispatch{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:20px}
+.dis-card{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:12.5px}
+.dis-card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.dis-card .st{color:var(--ink-2)}
+.dis-card .st.hot{color:var(--treat);font-weight:600}
+
+.chart-card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:16px;position:relative}
+.chart-card h3{font-size:13.5px;margin-bottom:2px}
+.chart-card .csub{font-size:11.5px;color:var(--muted);margin-bottom:10px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--ink-2);margin-bottom:8px}
+.legend .k{display:inline-flex;align-items:center;gap:6px}
+.legend .sw{width:14px;height:3px;border-radius:2px;display:inline-block}
+.legend .swd{width:9px;height:9px;border-radius:50%;display:inline-block}
+svg text{font-family:inherit}
+.tooltip{position:absolute;pointer-events:none;background:#0d0d0dee;border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:12px;display:none;z-index:5;white-space:nowrap}
+.tooltip b{font-variant-numeric:tabular-nums}
+.tooltip .trow{display:flex;align-items:center;gap:6px;margin-top:2px}
+.tooltip .dot{width:8px;height:8px;border-radius:50%}
+
+.ba-grid{display:grid;gap:10px}
+.ba-row{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center}
+.ba-row .nm{font-size:12.5px;font-weight:600;text-align:right;color:var(--ink-2)}
+.ba-bars{display:grid;gap:3px}
+.ba-bar{display:flex;align-items:center;gap:8px}
+.ba-bar i{height:13px;border-radius:0 4px 4px 0;min-width:2px}
+.ba-bar.before i{background:var(--muted)}
+.ba-bar.after i{background:var(--treat)}
+.ba-bar span{font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.verdict{display:flex;align-items:center;gap:14px;border-radius:12px;padding:16px 20px;margin-bottom:18px;border:1px solid rgba(250,178,25,.4);background:rgba(250,178,25,.08)}
+.verdict .icon{font-size:26px}
+.verdict h3{font-size:16px;color:var(--warn);margin-bottom:2px}
+.verdict p{font-size:12.5px;color:var(--ink-2)}
+.hero{font-size:48px;font-weight:700;line-height:1.1}
+.hero small{font-size:14px;color:var(--muted);font-weight:400;display:block;margin-top:4px}
+.analysis-grid{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start;margin-bottom:16px}
+@media(max-width:760px){.analysis-grid{grid-template-columns:1fr}}
+
+.chain{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.chain-item{display:grid;grid-template-columns:26px 1fr;gap:12px;position:relative;padding-bottom:16px}
+.chain-item:before{content:"";position:absolute;left:12px;top:24px;bottom:0;width:2px;background:var(--baseline)}
+.chain-item:last-child:before{display:none}
+.chain-dot{width:26px;height:26px;border-radius:50%;background:var(--surface-2);border:2px solid var(--treat);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--treat)}
+.chain-body .ty{font-size:12.5px;font-weight:700}
+.chain-body .nt{font-size:12px;color:var(--ink-2)}
+.chain-body code{font-size:11px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+.limits{margin-top:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--grid);padding-top:12px}
+.limits li{margin-left:16px;margin-top:3px}
+footer{margin-top:30px;text-align:center;font-size:11.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">메디테라피 <em>시딩 시뮬레이터</em></div>
+  <div class="badge-live"><b>●</b> SeedLedger 엔진 라이브 — 게이트·배정·예산·판정은 실제 엔진 계산, 성과 데이터만 가상</div>
+  <div class="spacer"></div>
+  <div class="simclock" id="clock"></div>
+  <button class="btn-ghost" onclick="act('reset')">시나리오 초기화</button>
+</div></header>
+
+<div class="wrap">
+  <div class="stepper" id="stepper"></div>
+  <div id="app"></div>
+  <footer>본 화면의 조회수·주문 시계열은 시연용 시뮬레이션입니다. 후보 검증 · 표현 안전검사 · 무작위 봉인 · 예산 배분 · 통계 판정은 SeedLedger 엔진이 실시간 계산합니다. 크리에이터는 전원 가상 인물입니다.</footer>
+</div>
+
+<script>
+let S = null;
+const fmt = n => (n==null?'–':Number(n).toLocaleString('ko-KR'));
+const won = n => '₩'+fmt(n);
+const pct = (n,d=0) => (100*n).toFixed(d)+'%';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function load(){ S = await (await fetch('/api/state')).json(); render(); }
+async function act(action, extra={}){
+  const r = await (await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra})})).json();
+  if(r.error){ alert(r.error); return; }
+  S = r; render();
+}
+
+const STAGES = ['candidates','safety','committed','sent','analyzed'];
+const stIdx = () => STAGES.indexOf(S.stage);
+const atLeast = st => stIdx() >= STAGES.indexOf(st);
+
+function simDate(dayOffset){
+  const d = new Date(S.as_of); d.setDate(d.getDate()+dayOffset);
+  return (d.getMonth()+1)+'/'+d.getDate();
+}
+
+function render(){
+  document.getElementById('clock').innerHTML =
+    `캠페인 시각 <b>${simDate(S.day)} · D+${S.day}</b> / 측정기간 ${S.window_days}일`;
+  renderStepper();
+  const el = document.getElementById('app');
+  el.innerHTML = [step0(), step1(), step2(), step3(), step4(), step5()].join('');
+  attachChart();
+}
+
+function renderStepper(){
+  const steps = [
+    ['후보 등록','candidates'],['안전검사','safety'],['봉인·배분','committed'],
+    ['발송·추적','sent'],['판정·학습','analyzed']];
+  const cur = stIdx();
+  document.getElementById('stepper').innerHTML =
+    `<div class="step-chip done"><span class="n">✓</span>매출가설</div>` +
+    steps.map(([label],i)=>{
+      const cls = i<cur?'done':(i===cur?'active':'');
+      return `<div class="step-chip ${cls}"><span class="n">${i<cur?'✓':i+1}</span>${label}</div>`;
+    }).join('');
+}
+
+/* ── STEP 0 매출가설 ─────────────────────────── */
+let ctrSel = '기준';
+function setCtr(name){ ctrSel = name; render(); }
+function step0(){
+  const H = S.hypothesis, B = H.baseline, C = H.constants, IB = H.influencer_bench;
+  const rows = S.candidates.map(x=>{
+    const f = H.funnels[x.id], sc = f.scenarios[ctrSel];
+    const mults = ['보수','기준','낙관'].map(n=>{
+      const m = f.scenarios[n].bep_multiple;
+      return `<span style="color:${m>=1?'var(--good)':'var(--warn)'};font-weight:${n===ctrSel?'700':'400'}">${m.toFixed(1)}×</span>`;
+    }).join(' · ');
+    return `<tr>
+      <td class="crname">${esc(x.name)}</td>
+      <td class="num">${fmt(f.followers)}</td>
+      <td class="num">${pct(f.engagement_rate,1)}</td>
+      <td class="num">${fmt(f.reach)}</td>
+      <td class="num">${sc.clicks.toFixed(0)}</td>
+      <td class="num"><b>${sc.orders.toFixed(1)}건</b></td>
+      <td class="num">${won(sc.revenue_krw)}</td>
+      <td class="num">${mults}</td>
+    </tr>`;
+  }).join('');
+  const scBtns = ['보수','기준','낙관'].map(n=>{
+    const ctr = H.funnels[S.candidates[0].id].scenarios[n].ctr;
+    return `<button class="btn-time" style="${n===ctrSel?'border-color:var(--treat);color:var(--treat)':''}" onclick="setCtr('${n}')">${n} ${(100*ctr).toFixed(1)}%</button>`;
+  }).join('');
+  return `<section class="card">
+    <h2><span class="stepno">STEP 0</span>매출가설 — 실측 기준선 위의 예상 깔때기</h2>
+    <div class="sub"><b style="color:var(--ink-2)">기준선은 실측 데이터, 클릭률만 가정입니다. 이 가설은 이관 후 첫 실험(시딩군 vs 대기군)이 검증합니다.</b></div>
+    <div class="banner-ops"><span class="tag">실운영 규모</span>월 180~200명 시딩 (심사 Q&A 확인) · 주 단위 배치 운영 · 평가 주기 1주(D+7) + 재구매 D+45 코호트</div>
+    <div class="tiles">
+      <div class="tile"><div class="lbl">방문 → 구매 전환율 (실측)</div><div class="val">${pct(B.conversion,2)}</div><div class="delta">화장품몰 ${(B.total_events/1e4).toFixed(0)}만 이벤트 · 구매 ${fmt(B.purchase_events)}건</div></div>
+      <div class="tile"><div class="lbl">월내 재구매율 (실측)</div><div class="val">${pct(B.repurchase,2)}</div><div class="delta">구매자 ${fmt(B.unique_buyers)}명 중 반복 구매</div></div>
+      <div class="tile"><div class="lbl">평균 주문액 (실측)</div><div class="val">$${B.aov_usd}</div><div class="delta">≈ ${won(B.aov_krw)} (환율 ${fmt(C.fx)}원 표기)</div></div>
+      <div class="tile"><div class="lbl">대형 계정 중앙 참여율 (실측 ${IB.count}명)</div><div class="val">${pct(IB.median_engagement,2)}</div><div class="delta">평균 팔로워 ${(IB.avg_followers/1e6).toFixed(0)}백만 — 마이크로를 고르는 근거</div></div>
+    </div>
+    <div class="pilot-note" style="margin:0 0 14px">
+      깔때기: <b>실질도달(팔로워 × 실참여율) × 클릭률(가정) × 구매전환 ${pct(B.conversion,2)}(실측) × ${won(B.aov_krw)}(실측 AOV) × (1+재구매 ${pct(B.repurchase,2)}(실측))</b><br>
+      손익분기 = 시딩 직접원가 ${won(C.seeding_cost)}(제품+배송) ÷ 주문당 마진 ${won(C.margin_per_order)}(AOV×${pct(C.margin_rate)}) ≈ <b>${C.bep_orders}주문/인</b>
+    </div>
+    <div class="timebar" style="margin-bottom:12px"><span style="font-size:12.5px;color:var(--muted)">유일한 가정 — 클릭률 시나리오:</span>${scBtns}</div>
+    <div class="scroll-x"><table>
+      <thead><tr><th>크리에이터</th><th class="num">팔로워</th><th class="num">실참여율</th><th class="num">실질도달</th><th class="num">클릭 (${ctrSel})</th><th class="num">예상 주문</th><th class="num">예상 매출</th><th class="num">손익분기 대비 (보수·기준·낙관)</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    ${(()=>{const O=S.ops;return `
+    <div class="tiles" style="margin-top:16px">
+      <div class="tile t-warn"><div class="lbl">오늘 데모 (후보 8명)</div><div class="val" style="font-size:15px">PILOT_ONLY</div><div class="delta">군당 3·2명 — 방향 확인용, 성과 주장 잠금</div></div>
+      <div class="tile"><div class="lbl">필요 표본 (엔진 sample_size 계산)</div><div class="val">${O.required_per_arm}<small>명/군</small></div><div class="delta">기준: 자연 전환 ${pct(O.baseline)} vs 보수 시나리오 효과의 절반(+${pct(O.mde)})</div></div>
+      <div class="tile"><div class="lbl">주간 배치 ${O.weekly}명</div><div class="val" style="font-size:15px">${O.weeks_to_power}주면 충족</div><div class="delta">시딩 ${O.weekly_treatment} · 대조 ${O.weekly_control}/주</div></div>
+      <div class="tile t-good"><div class="lbl">월 운영 규모 180~200명</div><div class="val" style="font-size:15px">POWERED</div><div class="delta">대조군 ${O.monthly_control}명 ≥ 필요 ${O.required_per_arm}명 — 여유 충족</div></div>
+    </div>`})()}
+    <div class="limits" style="margin-top:12px"><b style="color:var(--ink-2)">실측 출처 · 무결성 지문</b>
+      <li>${esc(B.source_desc)} — SHA-256 <code style="font-size:10.5px">${esc(B.sha256.slice(0,24))}…</code></li>
+      <li>뷰티 인플루언서 ${IB.count}명 실측 참여율 (beauty_influencers.csv) — SHA-256 <code style="font-size:10.5px">${esc(IB.sha256.slice(0,24))}…</code></li>
+      <li>표기 상수(이관 시 실값 교체): 환율 ${fmt(C.fx)}원/$ · 배송 ${won(C.shipping)} · 마진율 ${pct(C.margin_rate)}</li>
+    </div>
+  </section>`;
+}
+
+/* ── STEP 1 후보 ─────────────────────────────── */
+function step1(){
+  const c = S.campaign;
+  const rows = S.candidates.map(x=>`
+    <tr>
+      <td class="crname">${esc(x.name)}<span class="hd">${esc(x.handle)}</span></td>
+      <td>${esc(x.platform)} · ${esc(x.follower_band)}</td>
+      <td class="num">${fmt(S.hypothesis.funnels[x.id].followers)}</td>
+      <td class="num">${fmt(x.signals.median_views)}</td>
+      <td class="num">${pct(x.signals.median_engagement_rate,1)}</td>
+      <td class="num">${x.signals.audience_fit.toFixed(2)}</td>
+      <td class="num">${won(x.budget_cap)}</td>
+    </tr>`).join('');
+  return `<section class="card">
+    <h2><span class="stepno">STEP 1</span>캠페인 & 후보 인플루언서</h2>
+    <div class="sub">시딩 = 제품을 무료로 보내고 리뷰 콘텐츠를 요청하는 협찬. 이번 캠페인에 들어온 후보 ${S.candidates.length}명.</div>
+    <div class="tiles">
+      <div class="tile"><div class="lbl">제품</div><div class="val" style="font-size:15px">${esc(c.product_name)}</div></div>
+      <div class="tile"><div class="lbl">총 시딩 예산</div><div class="val">${won(c.total_budget)}</div></div>
+      <div class="tile"><div class="lbl">성과 지표</div><div class="val" style="font-size:15px">유료 주문 발생<small>paid_order_event</small></div></div>
+      <div class="tile"><div class="lbl">판매가 (공식몰 실가격)</div><div class="val">₩26,900</div><div class="delta">정가 ₩39,800 · 100mL</div></div>
+      <div class="tile"><div class="lbl">측정 기간</div><div class="val">${c.window_days}일</div></div>
+      <div class="tile"><div class="lbl">대조군 비율</div><div class="val">${pct(c.holdout_fraction)}</div></div>
+    </div>
+    <div class="scroll-x"><table>
+      <thead><tr><th>크리에이터</th><th>채널</th><th class="num">팔로워</th><th class="num">평균 조회수</th><th class="num">참여율</th><th class="num">타깃 적합도</th><th class="num">개별 상한</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <div class="cta-row">
+      <button class="btn" onclick="act('safety')" ${S.stage!=='candidates'?'disabled':''}>① 안전검사 실행 →</button>
+      <span class="cta-note">점수 계산·예산 배분보다 <b>안전검사가 먼저</b> 실행됩니다.</span>
+    </div>
+  </section>`;
+}
+
+/* ── STEP 2 안전검사 ─────────────────────────── */
+function markCaption(x){
+  let cap = esc(x.caption);
+  (x.flagged||[]).forEach(f=>{ cap = cap.replace(esc(f.text), `<mark>${esc(f.text)}</mark>`); });
+  return cap;
+}
+function step2(){
+  if(!atLeast('safety')) return `<section class="card locked"><h2><span class="stepno">STEP 2</span>안전검사 — 표현·근거 게이트</h2><div class="sub">규제 표현(치료·완치, 광고 미표시)과 지표 근거를 먼저 검사합니다.</div></section>`;
+  const sm = S.safety_summary;
+  const order = {'BLOCK_COMPLIANCE':0,'HOLD_EVIDENCE':1,'ELIGIBLE':2};
+  const cards = [...S.candidates].sort((a,b)=>order[a.gate]-order[b.gate]).map(x=>{
+    const cls = x.gate==='BLOCK_COMPLIANCE'?'g-block':(x.gate==='HOLD_EVIDENCE'?'g-hold':'');
+    const why = (x.reasons||[]).length?`<ul class="why">${x.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:`<div class="why">금지 표현 없음 · 광고 표시 적정 · 지표 근거 파일 검증 완료</div>`;
+    return `<div class="gate-card ${cls}">
+      <div class="head"><span class="gate-pill gate-${x.gate}">${x.gate_label}</span><b>${esc(x.name)}</b><span style="color:var(--muted);font-size:12px">${esc(x.handle)}</span></div>
+      <div class="caption">"${markCaption(x)}"</div>
+      ${why}
+    </div>`;
+  }).join('');
+  return `<section class="card">
+    <h2><span class="stepno">STEP 2</span>안전검사 — 표현·근거 게이트</h2>
+    <div class="sub">식약처 화장품 광고 지침 + 공정위 협찬 표시 지침 기준. 여기서 걸리면 아무리 팔로워가 많아도 점수조차 계산하지 않습니다.</div>
+    <div class="tiles">
+      <div class="tile t-good"><div class="lbl">통과 (ELIGIBLE)</div><div class="val">${sm.eligible}<small>명</small></div></div>
+      <div class="tile t-warn"><div class="lbl">보류 — 근거 부족</div><div class="val">${sm.hold}<small>명</small></div></div>
+      <div class="tile t-crit"><div class="lbl">제외 — 규정 위반</div><div class="val">${sm.block}<small>명</small></div></div>
+    </div>
+    <div class="gate-cards">${cards}</div>
+    <div class="tester">
+      <h3>라이브 표현 검사기</h3>
+      <p>임의의 캡션을 입력하면 <b>실제 엔진의 compliance() 함수</b>가 즉시 판정합니다. 광고 표시("광고"·"유료광고"·"제품을 제공")는 캡션 앞 120자 안에 있어야 통과합니다.</p>
+      <textarea id="t-cap" rows="2" placeholder="캡션 초안 입력 — 예: 제품을 제공받은 광고입니다. 저녁 루틴에 잘 맞아요. / 이 크림 하나로 여드름 완치!"></textarea>
+      <button class="btn-time" onclick="testCaption()">엔진으로 검사</button>
+      <div class="t-result" id="t-out"></div>
+    </div>
+    <div class="cta-row">
+      <button class="btn" onclick="act('commit')" ${S.stage!=='safety'?'disabled':''}>② 무작위 배정 봉인 & 예산 배분 →</button>
+      <span class="cta-note">통과한 ${sm.eligible}명만 다음 단계로 갑니다.</span>
+    </div>
+  </section>`;
+}
+async function testCaption(){
+  const caption = document.getElementById('t-cap').value;
+  const r = await (await fetch('/api/caption',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caption})})).json();
+  const out = document.getElementById('t-out');
+  if(r.error){ out.className='t-result bad'; out.textContent=r.error; return; }
+  if(r.pass){ out.className='t-result ok'; out.innerHTML='✓ 통과 — 금지 표현 없음, 광고 표시 적정'; }
+  else{
+    out.className='t-result bad';
+    out.innerHTML = `✕ 차단 — 이 캡션으로는 시딩이 진행되지 않습니다<ul>${r.reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  }
+}
+
+/* ── STEP 3 봉인·배분 ────────────────────────── */
+function step3(){
+  if(!atLeast('committed')) return `<section class="card locked"><h2><span class="stepno">STEP 3</span>무작위 봉인 & 예산 배분</h2><div class="sub">통과 후보를 서버 난수로 시딩군/대조군에 나누고, 예산을 동시에 배분합니다.</div></section>`;
+  const cm = S.commit;
+  const treat = S.candidates.filter(x=>x.assignment==='SEED_NOW').sort((a,b)=>b.allocated_budget-a.allocated_budget);
+  const ctrl  = S.candidates.filter(x=>x.assignment==='WAITLIST_CONTROL');
+  const maxB = Math.max(...treat.map(x=>x.allocated_budget));
+  const tRows = treat.map(x=>`
+    <div class="brow">
+      <div class="who"><b>${esc(x.name)} <span class="coupon">${esc(x.coupon||'')}</span></b><span>${won(x.allocated_budget)}</span></div>
+      <div class="bar"><i style="width:${(100*x.allocated_budget/maxB).toFixed(1)}%"></i></div>
+    </div>`).join('');
+  const cRows = ctrl.map(x=>`
+    <div class="ctrl-item"><b>${esc(x.name)}</b><span class="note">이번엔 발송 안 함 — 비교 기준</span></div>`).join('');
+  return `<section class="card">
+    <h2><span class="stepno">STEP 3</span>무작위 봉인 & 예산 배분 <span style="font-size:11px;color:var(--muted);font-weight:400">commit-before-reveal</span></h2>
+    <div class="sub">"누구를 보낼지"를 사람이 고르면 결과 비교가 불가능해집니다. 서버 난수로 배정을 <b>먼저 봉인</b>하고 공개하므로, 유리한 조합이 나올 때까지 다시 뽑을 수 없습니다.</div>
+    <div class="arms">
+      <div class="armbox treat">
+        <h3><span class="arm-pill arm-SEED_NOW">SEED_NOW</span> 시딩군 — 지금 발송</h3>
+        <div class="cnt">${treat.length}명 · 총 ${won(cm.allocated_total)} 전액 배분 · 배정과 동시에 <b style="color:var(--warn)">전용 쿠폰·추적링크 발급</b> — 모든 주문이 창작자 단위로 귀속됩니다</div>
+        ${tRows}
+      </div>
+      <div class="armbox ctrl">
+        <h3><span class="arm-pill arm-WAITLIST_CONTROL">WAITLIST</span> 대조군 — 의도적 보류</h3>
+        <div class="cnt">${ctrl.length}명 · 예산 0원 · 측정 종료 후 우선 시딩</div>
+        ${cRows}
+        <div class="pilot-note" style="margin-top:14px">대조군이 없으면 "시딩 덕분에 팔렸다"를 영원히 증명할 수 없습니다. 비슷한 후보 일부를 남겨야 <b>시딩의 순수 효과</b>가 보입니다.</div>
+      </div>
+    </div>
+    <div class="cta-row">
+      <button class="btn" onclick="act('send')" ${S.stage!=='committed'?'disabled':''}>③ 시딩 발송 →</button>
+      <span class="cta-note">시딩군 ${treat.length}명에게 제품 패키지를 발송합니다.</span>
+    </div>
+  </section>`;
+}
+
+/* ── STEP 4 발송·추적 ────────────────────────── */
+function step4(){
+  if(!atLeast('sent')) return `<section class="card locked"><h2><span class="stepno">STEP 4</span>발송 & 성과 추적</h2><div class="sub">발송 후 14일간 시딩군 vs 대조군의 전환을 추적합니다.</div></section>`;
+  const inWindow = S.day < S.window_days;
+  const tracked = S.candidates.filter(x=>x.track);
+  const disCards = tracked.map(x=>{
+    const t=x.track;
+    const hot = t.status.includes('게시');
+    return `<div class="dis-card">
+      <div class="top"><b>${esc(x.name)}</b><span class="arm-pill arm-${x.assignment}">${x.assignment==='SEED_NOW'?'시딩군':'대조군'}</span></div>
+      <div class="st ${hot?'hot':''}">${esc(t.status)}${t.coupon?` · <span class="coupon" style="margin-left:0">${esc(t.coupon)}</span>`:''}</div>
+    </div>`;
+  }).join('');
+  const trackRows = tracked
+    .sort((a,b)=>(a.assignment==='SEED_NOW'?0:1)-(b.assignment==='SEED_NOW'?0:1)||b.track.cum_orders-a.track.cum_orders)
+    .map(x=>{const t=x.track;return `
+    <tr>
+      <td class="crname">${esc(x.name)}</td>
+      <td><span class="arm-pill arm-${x.assignment}">${x.assignment==='SEED_NOW'?'시딩군':'대조군'}</span></td>
+      <td>${t.coupon?`<span class="coupon" style="margin-left:0">${esc(t.coupon)}</span>`:'<span style="color:var(--muted)">–</span>'}</td>
+      <td>${t.post_day&&S.day>=t.post_day?`D+${t.post_day} 게시`:(x.assignment==='SEED_NOW'?'게시 전':'게시물 없음')}</td>
+      <td class="num">${t.cum_views?fmt(t.cum_views):'–'}</td>
+      <td class="num">${fmt(t.cum_orders)}</td>
+      <td class="num">${t.cum_revenue?won(t.cum_revenue):'–'}</td>
+      <td>${t.converted?'<span style="color:var(--good);font-weight:700">✓ 전환 발생</span>':'<span style="color:var(--muted)">미발생</span>'}</td>
+    </tr>`;}).join('');
+  // before/after: 평소 중앙 조회수 vs 시딩 게시물 조회수
+  const seeded = tracked.filter(x=>x.assignment==='SEED_NOW');
+  const baMax = Math.max(...seeded.map(x=>Math.max(x.signals.median_views, x.track.cum_views)));
+  const baRows = seeded.map(x=>{
+    const after = x.track.cum_views;
+    return `<div class="ba-row">
+      <div class="nm">${esc(x.name)}</div>
+      <div class="ba-bars">
+        <div class="ba-bar before"><i style="width:${(88*x.signals.median_views/baMax).toFixed(1)}%"></i><span>${fmt(x.signals.median_views)} · 평소</span></div>
+        <div class="ba-bar after"><i style="width:${(88*after/baMax).toFixed(1)}%"></i><span>${fmt(after)} · 시딩 게시물</span></div>
+      </div>
+    </div>`;
+  }).join('');
+  const tt = S.totals;
+  return `<section class="card">
+    <h2><span class="stepno">STEP 4</span>발송 & 성과 추적</h2>
+    <div class="sub">시딩군 3명에게만 발송했습니다. 이제 시간이 흐르면 두 집단의 차이가 데이터로 쌓입니다. 버튼으로 시간을 진행해 보세요.</div>
+    <div class="timebar">
+      <div class="dayind">D+${S.day}<small>${simDate(S.day)} · ${S.window_days}일 중</small></div>
+      <div class="progress"><i style="width:${(100*S.day/S.window_days).toFixed(1)}%"></i></div>
+      <button class="btn-time" onclick="act('advance',{days:1})" ${!inWindow||S.stage!=='sent'?'disabled':''}>+1일</button>
+      <button class="btn-time" onclick="act('advance',{days:3})" ${!inWindow||S.stage!=='sent'?'disabled':''}>+3일</button>
+      <button class="btn-time" onclick="act('advance',{days:14})" ${!inWindow||S.stage!=='sent'?'disabled':''}>측정 종료일까지 ⏩</button>
+    </div>
+    <div class="dispatch">${disCards}</div>
+    ${S.day>0?`
+    <div class="tiles">
+      <div class="tile"><div class="lbl">시딩군 귀속 매출</div><div class="val" style="color:var(--treat)">${won(tt.treatment_revenue)}</div><div class="delta">귀속 ${fmt(tt.treatment_orders)}건 · 가설 기준 ${tt.hypothesis_expected_orders}건</div></div>
+      <div class="tile"><div class="lbl">대조군 자연 매출</div><div class="val" style="color:var(--ctrl-line)">${won(tt.control_revenue)}</div><div class="delta">${fmt(tt.control_orders)}건 — 시딩 없이 발생</div></div>
+      <div class="tile"><div class="lbl">시딩 게시물 조회수</div><div class="val">${fmt(tt.seeded_views)}</div></div>
+      <div class="tile"><div class="lbl">전환 발생 크리에이터</div><div class="val">${tt.converted_creators}<small>/ 5명</small></div></div>
+    </div>
+    <div class="chart-card" id="chart-holder">
+      <h3>누적 귀속 매출 — 시딩군 vs 대조군</h3>
+      <div class="csub">${esc(S.campaign.product_name)} · 창작자별 전용 쿠폰·추적링크로 귀속된 주문 × 판매가 ₩26,900 · D+1 ~ D+${S.window_days}</div>
+      <div class="legend">
+        <span class="k"><span class="sw" style="background:var(--treat)"></span>시딩군 (3명)</span>
+        <span class="k"><span class="sw" style="background:var(--ctrl-line)"></span>대조군 (2명)</span>
+        <span class="k"><span class="swd" style="background:var(--treat);opacity:.55"></span>▲ 콘텐츠 게시 시점</span>
+      </div>
+      <div id="linechart"></div>
+      <div class="tooltip" id="tip"></div>
+    </div>
+    <div class="chart-card">
+      <h3>시딩 게시물 도달 — 평소 대비</h3>
+      <div class="csub">회색 = 평소 중앙 조회수 · 파랑 = 이번 시딩 게시물 누적 조회수</div>
+      <div class="ba-grid">${baRows}</div>
+    </div>
+    <div class="scroll-x"><table>
+      <thead><tr><th>크리에이터</th><th>그룹</th><th>귀속 채널</th><th>게시</th><th class="num">게시물 조회수</th><th class="num">누적 주문</th><th class="num">귀속 매출</th><th>전환</th></tr></thead>
+      <tbody>${trackRows}</tbody>
+    </table></div>`:''}
+    <div class="cta-row">
+      <button class="btn" onclick="act('analyze')" ${S.stage==='sent'&&S.day>=S.window_days?'':'disabled'}>④ 최종 결과 기록 & 판정 →</button>
+      <span class="cta-note">${S.day>=S.window_days?'측정 기간이 끝났습니다. 결과는 딱 한 번만 기록됩니다.':'측정 종료일(D+'+S.window_days+') 전에는 결과를 기록할 수 없습니다 — 엔진이 막습니다.'}</span>
+    </div>
+  </section>`;
+}
+
+/* 라인 차트 (SVG 직접 렌더) */
+function attachChart(){
+  const holder = document.getElementById('linechart');
+  if(!holder || !S.series || !S.series.days.length) return;
+  const W=940, H=250, padL=58, padR=110, padT=12, padB=30;
+  const days = S.series.days, N = S.window_days;
+  const tr = S.series.treatment_cum_revenue, ct = S.series.control_cum_revenue;
+  const trOrd = S.series.treatment_cum_orders, ctOrd = S.series.control_cum_orders;
+  const fmtMan = v => v>=10000 ? (v/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})+'만' : fmt(v);
+  const yMax = Math.max(100000, Math.ceil(Math.max(...tr, ...ct)/500000)*500000);
+  const x = d => padL + (d-1)/(N-1)*(W-padL-padR);
+  const y = v => padT + (1-v/yMax)*(H-padT-padB);
+  let g='';
+  for(let v=0; v<=yMax; v+=yMax/5){
+    g += `<line x1="${padL}" y1="${y(v)}" x2="${W-padR}" y2="${y(v)}" stroke="#2c2c2a" stroke-width="1"/>`;
+    g += `<text x="${padL-8}" y="${y(v)+4}" text-anchor="end" font-size="10.5" fill="#898781" style="font-variant-numeric:tabular-nums">${fmtMan(v)}</text>`;
+  }
+  for(let d=1; d<=N; d+=(N>10?2:1)){
+    g += `<text x="${x(d)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="#898781">D+${d}</text>`;
+  }
+  g += `<line x1="${padL}" y1="${y(0)}" x2="${W-padR}" y2="${y(0)}" stroke="#383835" stroke-width="1"/>`;
+  // 게시 시점 마커
+  const postDays = [...new Set(Object.values(S.series.post_days||{}))].filter(d=>d<=S.day);
+  postDays.forEach(d=>{
+    g += `<path d="M ${x(d)-4} ${y(0)+2} L ${x(d)+4} ${y(0)+2} L ${x(d)} ${y(0)-5} Z" fill="#3987e5" opacity=".55"/>`;
+  });
+  const path = vals => vals.map((v,i)=>`${i?'L':'M'} ${x(days[i])} ${y(v)}`).join(' ');
+  const lastI = days.length-1;
+  const series = [
+    {vals:tr, color:'#3987e5', label:'시딩군'},
+    {vals:ct, color:'#12b012', label:'대조군'},
+  ];
+  series.forEach(s=>{
+    g += `<path d="${path(s.vals)}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    g += `<circle cx="${x(days[lastI])}" cy="${y(s.vals[lastI])}" r="5" fill="${s.color}" stroke="#232322" stroke-width="2"/>`;
+    g += `<text x="${x(days[lastI])+10}" y="${y(s.vals[lastI])+4}" font-size="11.5" font-weight="600" fill="#c3c2b7">${s.label} ${fmtMan(s.vals[lastI])}원</text>`;
+  });
+  g += `<rect id="hoverzone" x="${padL}" y="${padT}" width="${W-padL-padR}" height="${H-padT-padB}" fill="transparent"/>`;
+  g += `<line id="xhair" x1="0" y1="${padT}" x2="0" y2="${H-padB}" stroke="#52514e" stroke-width="1" visibility="hidden"/>`;
+  holder.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">${g}</svg>`;
+
+  const svg = holder.querySelector('svg'), zone = holder.querySelector('#hoverzone'),
+        xh = holder.querySelector('#xhair'), tip = document.getElementById('tip'),
+        card = document.getElementById('chart-holder');
+  zone.addEventListener('mousemove', ev=>{
+    const pt = svg.createSVGPoint(); pt.x=ev.clientX; pt.y=ev.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    let d = Math.round((p.x-padL)/(W-padL-padR)*(N-1))+1;
+    d = Math.max(1, Math.min(d, days[lastI]));
+    const i = d-1;
+    xh.setAttribute('x1',x(d)); xh.setAttribute('x2',x(d)); xh.setAttribute('visibility','visible');
+    tip.style.display='block';
+    const rect = card.getBoundingClientRect();
+    tip.style.left = Math.min(ev.clientX-rect.left+14, rect.width-240)+'px';
+    tip.style.top = (ev.clientY-rect.top-10)+'px';
+    tip.innerHTML = `<b>D+${d}</b> · ${simDate(d)}
+      <div class="trow"><span class="dot" style="background:#3987e5"></span>시딩군 <b>${won(tr[i])}</b> (${fmt(trOrd[i])}건)</div>
+      <div class="trow"><span class="dot" style="background:#12b012"></span>대조군 <b>${won(ct[i])}</b> (${fmt(ctOrd[i])}건)</div>`;
+  });
+  zone.addEventListener('mouseleave', ()=>{ xh.setAttribute('visibility','hidden'); tip.style.display='none'; });
+}
+
+/* ── STEP 5 판정 ─────────────────────────────── */
+function step5(){
+  if(!atLeast('analyzed')) return `<section class="card locked"><h2><span class="stepno">STEP 5</span>판정 & 다음 예산 학습</h2><div class="sub">측정 종료 후, 사전등록된 방식 그대로 딱 한 번 판정합니다.</div></section>`;
+  const a = S.analysis, o = S.outcome;
+  const nt = o.arms.treatment.unit_ids.length, nc = o.arms.control.unit_ids.length;
+  const ci = a.difference_interval_95_newcombe;
+  const chain = S.events.map(e=>`
+    <div class="chain-item">
+      <div class="chain-dot">${e.seq}</div>
+      <div class="chain-body">
+        <div class="ty">${esc(e.type)} <span style="color:var(--muted);font-weight:400;font-size:11px">D+${Math.max(0,Math.round((new Date(e.at)-new Date(S.as_of))/86400000))}</span></div>
+        <div class="nt">${esc(e.note)}</div>
+        <code>${esc(String(e.digest).slice(0,20))}…</code>
+      </div>
+    </div>`).join('');
+  return `<section class="card">
+    <h2><span class="stepno">STEP 5</span>판정 & 다음 예산 학습</h2>
+    <div class="sub">쿠폰·링크로 귀속된 주문 원장을 SHA-256 지문과 함께 엔진에 결박하고, 사전등록된 통계 방식(피셔 정확검정 · 뉴컴 신뢰구간)으로 딱 한 번 판정했습니다. "매출이 났다"는 말은 이 파일과 해시로만 성립합니다.</div>
+    ${(()=>{const C=S.hypothesis.constants, tn=o.arms.treatment.unit_ids.length,
+        cost=tn*C.seeding_cost, recov=S.totals.treatment_orders*C.margin_per_order/cost,
+        hypRatio=S.totals.treatment_orders/S.totals.hypothesis_expected_orders;return `
+    <div class="tiles">
+      <div class="tile"><div class="lbl">쿠폰·링크 귀속 매출 (시딩군)</div><div class="val" style="color:var(--treat)">${won(S.totals.treatment_revenue)}</div><div class="delta">${fmt(S.totals.treatment_orders)}건 × ₩26,900 (단품가 보수 집계)</div></div>
+      <div class="tile"><div class="lbl">대조군 자연 매출</div><div class="val" style="color:var(--ctrl-line)">${won(S.totals.control_revenue)}</div><div class="delta">시딩 없이도 발생한 기준선</div></div>
+      <div class="tile ${recov>=1?'t-good':'t-warn'}"><div class="lbl">시딩 직접원가 대비 회수</div><div class="val">${recov.toFixed(1)}×</div><div class="delta">원가 ${won(cost)} (${tn}명×${won(C.seeding_cost)}) · 마진 기준</div></div>
+      <div class="tile"><div class="lbl">가설(기준 시나리오) 대비 실현</div><div class="val">${hypRatio.toFixed(2)}×</div><div class="delta">예상 ${S.totals.hypothesis_expected_orders}건 → 실현 ${fmt(S.totals.treatment_orders)}건</div></div>
+      <div class="tile"><div class="lbl">2단 판정 구조</div><div class="val" style="font-size:15px">① D+7 → ② D+45</div><div class="delta">1주 평가(회사 리듬) → D+45 재구매 검증(시스템 확증, 실측 기준선 ${pct(S.hypothesis.baseline.repurchase,2)})</div></div>
+    </div>`})()}
+    <div class="analysis-grid">
+      <div>
+        <div class="hero">+${(S.totals.incremental_revenue/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})}<span style="font-size:22px">만원</span>
+        <small>증분 매출 관측치 (시딩군 − 대조군 귀속)<br>파일럿 규모 — 아래 통계 판정과 함께 읽어야 함</small></div>
+      </div>
+      <div class="tiles" style="margin:0">
+        <div class="tile"><div class="lbl">시딩군 전환율</div><div class="val" style="color:var(--treat)">${pct(a.treatment_rate)}</div><div class="delta">${o.arms.treatment.events}/${nt}명 주문 발생</div></div>
+        <div class="tile"><div class="lbl">대조군 전환율</div><div class="val" style="color:var(--ctrl-line)">${pct(a.control_rate)}</div><div class="delta">${o.arms.control.events}/${nc}명 주문 발생</div></div>
+        <div class="tile"><div class="lbl">95% 신뢰구간</div><div class="val" style="font-size:15px">${(100*ci[0]).toFixed(0)}%p ~ ${(100*ci[1]).toFixed(0)}%p</div><div class="delta">0을 포함 → 확정 불가</div></div>
+        <div class="tile"><div class="lbl">p-value</div><div class="val">${a.p_value.toFixed(3)}</div><div class="delta">${a.test_method==='fisher_exact_two_sided'?'피셔 정확검정(양측)':'z-검정'}</div></div>
+      </div>
+    </div>
+    <div class="pilot-note">📈 <b>다음 캠페인에 자동 반영:</b> 이번 결과는 매출 예측이 아니라 <b>학습 우선순위</b>로 기록됩니다. 이미 실험한 크리에이터의 학습 가치는 낮아지고, 덜 검증된 후보에게 다음 학습 예산이 우선 배분됩니다. 대조군이었던 ${S.candidates.filter(x=>x.assignment==='WAITLIST_CONTROL').map(x=>esc(x.name)).join('·')}는 다음 시딩에서 우선 발송됩니다.</div>
+    <h3 style="font-size:14px;margin-top:22px;margin-bottom:6px">수정 불가 결정 기록 체인</h3>
+    <div class="sub" style="margin-bottom:10px">모든 결정이 해시로 연결되어 기록됩니다. "왜 그때 그렇게 판단했는지"를 나중에 아무도 바꿀 수 없습니다.</div>
+    <div class="chain">${chain}</div>
+    <div class="limits"><b style="color:var(--ink-2)">정직한 한계</b>
+      <li>성과 시계열은 시연용 시뮬레이션 — 실제 적용 시 판매·귀속 데이터 연결 필요</li>
+      <li>SHA-256 지문은 파일 무결성만 증명, 원천 데이터의 진위는 별도 접근통제 필요</li>
+      <li>표본 5명은 파일럿 규모 — 필요 표본(군당 ${fmt(S.commit.required_per_arm)}명)은 실운영 주간 배치(45~50명)로 ${S.ops.weeks_to_power}주면 충족</li>
+    </div>
+  </section>`;
+}
+
+load();
+</script>
+</body>
+</html>

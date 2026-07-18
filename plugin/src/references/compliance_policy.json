@@ -1,0 +1,27 @@
+{
+  "policy_version": "2026-07-10",
+  "disclosure": {
+    "must_appear_within_first_characters": 120,
+    "accepted_markers": ["광고", "유료광고", "제품을 제공"]
+  },
+  "blocked_expressions": [
+    {"code": "MEDICAL_TREATMENT", "pattern": "치료|완치|질병을? (?:예방|치유)|염증을? 없애"},
+    {"code": "GUARANTEED_EFFECT", "pattern": "100%|무조건 효과|완벽하게 제거|즉시 완치"},
+    {"code": "UNSUBSTANTIATED_SUPERLATIVE", "pattern": "세계 ?1위|국내 ?1위|유일한|최고의 치료"}
+  ],
+  "official_references": [
+    {
+      "authority": "식품의약품안전처",
+      "title": "화장품 표시·광고 관리 지침(민원인안내서)",
+      "url": "https://www.mfds.go.kr/brd/m_1060/view.do?company_cd=&company_nm=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&page=10&seq=15456&srchFr=&srchTo=&srchTp=&srchWord=",
+      "use": "화장품 광고 표현의 보수적 사전 차단 기준"
+    },
+    {
+      "authority": "공정거래위원회",
+      "title": "추천·보증 등에 관한 표시·광고 심사지침 관련 공개 답변",
+      "url": "https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=6&key=20&nttSn=9048&pageIndex=3&pageUnit=10&searchCnd=all",
+      "use": "경제적 이해관계 공개 게이트"
+    }
+  ],
+  "scope_warning": "이 규칙은 법률자문이 아니며 고위험·신규 표현은 책임판매업자 또는 법무 검토로 보낸다."
+}

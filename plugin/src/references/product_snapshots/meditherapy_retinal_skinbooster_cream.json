@@ -1,0 +1,13 @@
+{
+  "snapshot_version": "1.0",
+  "trust_class": "bundled_product_policy_snapshot",
+  "captured_at": "2026-01-14T09:00:00+09:00",
+  "source_url": "https://m.meditherapy.co.kr/product/detail.html?product_no=2148",
+  "source_hostname": "m.meditherapy.co.kr",
+  "product_id": "meditherapy_retinal_skinbooster_cream",
+  "product_name": "레티날 스킨부스터 크림",
+  "approved_claims": {
+    "claim_retinal_usage": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다."
+  },
+  "boundary": "This bundled structured snapshot is the plugin trust anchor for allowed copy. It does not authenticate creator metrics or sales lift."
+}

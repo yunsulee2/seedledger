@@ -1,0 +1,18 @@
+{
+ "source_url": "https://data.rees46.com/datasets/cosmetics/2019-Dec.csv.gz",
+ "source_desc": "REES46 medium cosmetics online shop, real user behavior events, 2019-12 (public open dataset, also on Kaggle: mkechinov/ecommerce-events-history-in-cosmetics-shop)",
+ "file_sha256": "f1be98b6d204c6500a873c0889efc05a063d8804e3e096309305f1b609aa2665",
+ "total_events": 3533286,
+ "events_by_type": {
+  "remove_from_cart": 664655,
+  "view": 1728331,
+  "cart": 927124,
+  "purchase": 213176
+ },
+ "unique_users": 370154,
+ "unique_buyers": 25613,
+ "visitor_to_buyer_conversion": 0.0692,
+ "repeat_buyer_within_month": 0.0869,
+ "avg_order_value_usd": 37.3,
+ "purchase_sessions": 28894
+}

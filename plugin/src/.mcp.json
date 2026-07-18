@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "meditherapy-seedledger-ax": {
+      "command": "python3",
+      "args": ["${PLUGIN_ROOT}/server/mcp_server.py"],
+      "env": {
+        "PYTHONUTF8": "1",
+        "SEEDLEDGER_TRUSTED_PRODUCT_REGISTRY": "${PLUGIN_ROOT}/references/trusted_product_registry.json"
+      }
+    }
+  }
+}

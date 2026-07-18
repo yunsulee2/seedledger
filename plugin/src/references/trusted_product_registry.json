@@ -1,0 +1,24 @@
+{
+  "registry_version": "1.0",
+  "trust_boundary": "Bundled read-only policy by default; production may set SEEDLEDGER_TRUSTED_PRODUCT_REGISTRY to an access-controlled registry. Portfolio callers cannot redefine this registry.",
+  "products": {
+    "meditherapy_retinal_skinbooster_cream": {
+      "product_name": "레티날 스킨부스터 크림",
+      "official_domains": ["meditherapy.co.kr"],
+      "allowed_primary_metrics": ["paid_order_event"],
+      "approved_claims": {
+        "claim_retinal_usage": {
+          "text": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다.",
+          "content_digest": "44ea25dfc8f7ba46685a7c3ea40e6026287966b6a7ddde0b27d2014d0bfab66a",
+          "approved": true,
+          "approved_at": "2026-01-15T09:00:00+09:00",
+          "approved_by": "seedledger_trusted_policy_owner_v1",
+          "source_url": "https://m.meditherapy.co.kr/product/detail.html?product_no=2148",
+          "snapshot_ref": "${PLUGIN_ROOT}/references/product_snapshots/meditherapy_retinal_skinbooster_cream.json",
+          "snapshot_sha256": "a69233ec07adb55ac676cdf62cf924e404f99947513f0bf9d072d1314e31b278",
+          "snapshot_captured_at": "2026-01-14T09:00:00+09:00"
+        }
+      }
+    }
+  }
+}

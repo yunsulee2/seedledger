@@ -1,0 +1,304 @@
+{
+  "schema_version": "2.0",
+  "mode": "production",
+  "as_of": "2026-07-10T15:00:00+09:00",
+  "demo_disclosure": "held-out test input, not claimed company data",
+  "campaign": {
+    "campaign_id": "heldout_production_contract",
+    "product_id": "meditherapy_retinal_skinbooster_cream",
+    "product_name": "레티날 스킨부스터 크림",
+    "currency": "KRW",
+    "total_budget": 800000,
+    "objective": "safe_learning_before_scale",
+    "primary_metric": "paid_order_event",
+    "attribution_window_days": 14,
+    "minimum_cell_budget": 200000,
+    "holdout_fraction": 0.5,
+    "max_creator_share": 1.0,
+    "priority_weights": {
+      "audience_fit": 0.4,
+      "delivery_signal": 0.35,
+      "learning_priority": 0.25
+    },
+    "normalization": {
+      "median_views_target": 50000,
+      "engagement_rate_target": 0.05
+    },
+    "experiment": {
+      "baseline_event_rate": 0.08,
+      "minimum_detectable_lift_absolute": 0.04,
+      "alpha": 0.05,
+      "power": 0.8,
+      "max_randomized_units": 100
+    },
+    "allowed_input_roots": [
+      "${PLUGIN_ROOT}/tests/fixtures"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "claim_retinal_usage",
+      "text": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다.",
+      "approved": true,
+      "evidence_ids": [
+        "ev_product_claim_retinal_usage"
+      ],
+      "product_id": "meditherapy_retinal_skinbooster_cream",
+      "approved_at": "2026-01-15T09:00:00+09:00",
+      "approved_by": "seedledger_trusted_policy_owner_v1"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev_product_claim_retinal_usage",
+      "subject_type": "product_claim",
+      "subject_id": "claim_retinal_usage",
+      "product_id": "meditherapy_retinal_skinbooster_cream",
+      "supports": [
+        "claim.text"
+      ],
+      "value": "밤에 사용하고 아침에는 자외선 차단제를 사용하도록 안내합니다.",
+      "content_digest": "44ea25dfc8f7ba46685a7c3ea40e6026287966b6a7ddde0b27d2014d0bfab66a",
+      "source_type": "official_product_page",
+      "source_label": "SeedLedger trusted bundled product-policy snapshot",
+      "source_ref": "${PLUGIN_ROOT}/references/product_snapshots/meditherapy_retinal_skinbooster_cream.json",
+      "url": "https://m.meditherapy.co.kr/product/detail.html?product_no=2148",
+      "source_sha256": "a69233ec07adb55ac676cdf62cf924e404f99947513f0bf9d072d1314e31b278",
+      "captured_at": "2026-01-14T09:00:00+09:00",
+      "expires_at": null,
+      "synthetic": false
+    },
+    {
+      "evidence_id": "ev_holdout_alpha_audience_fit",
+      "subject_type": "creator",
+      "subject_id": "holdout_alpha",
+      "product_id": null,
+      "supports": [
+        "signals.audience_fit"
+      ],
+      "value": 0.86,
+      "content_digest": "b2aa969b03b3bcd1a7aa48f0b8d311492dd9330242c76e7b4b0a8ad05898462f",
+      "source_type": "user_attested",
+      "source_label": "held-out test source; external validity 아님",
+      "source_ref": "${PLUGIN_ROOT}/tests/fixtures/source_files/holdout_alpha.json",
+      "url": null,
+      "source_sha256": "2fd48cffffd2816860c61689a47b0515dc81ab559bfbae3f9bd104b365a84f60",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": false
+    },
+    {
+      "evidence_id": "ev_holdout_alpha_median_views",
+      "subject_type": "creator",
+      "subject_id": "holdout_alpha",
+      "product_id": null,
+      "supports": [
+        "signals.median_views"
+      ],
+      "value": 42000,
+      "content_digest": "c18d4cbad6a778b727bac4c7572a747cf105ad959e684f3d3c123d3e4071a5ca",
+      "source_type": "platform_export",
+      "source_label": "held-out test source; external validity 아님",
+      "source_ref": "${PLUGIN_ROOT}/tests/fixtures/source_files/holdout_alpha.json",
+      "url": null,
+      "source_sha256": "2fd48cffffd2816860c61689a47b0515dc81ab559bfbae3f9bd104b365a84f60",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": false
+    },
+    {
+      "evidence_id": "ev_holdout_alpha_median_engagement_rate",
+      "subject_type": "creator",
+      "subject_id": "holdout_alpha",
+      "product_id": null,
+      "supports": [
+        "signals.median_engagement_rate"
+      ],
+      "value": 0.047,
+      "content_digest": "e5d3e87c0a26675ae12192390b2d51a0583a61dc00d0baad851976137544256f",
+      "source_type": "platform_export",
+      "source_label": "held-out test source; external validity 아님",
+      "source_ref": "${PLUGIN_ROOT}/tests/fixtures/source_files/holdout_alpha.json",
+      "url": null,
+      "source_sha256": "2fd48cffffd2816860c61689a47b0515dc81ab559bfbae3f9bd104b365a84f60",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": false
+    },
+    {
+      "evidence_id": "ev_holdout_alpha_prior_experiments",
+      "subject_type": "creator",
+      "subject_id": "holdout_alpha",
+      "product_id": null,
+      "supports": [
+        "signals.prior_experiments"
+      ],
+      "value": 0,
+      "content_digest": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "source_type": "experiment_log",
+      "source_label": "held-out test source; external validity 아님",
+      "source_ref": "${PLUGIN_ROOT}/tests/fixtures/source_files/holdout_alpha.json",
+      "url": null,
+      "source_sha256": "2fd48cffffd2816860c61689a47b0515dc81ab559bfbae3f9bd104b365a84f60",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": false
+    },
+    {
+      "evidence_id": "ev_holdout_beta_audience_fit",
+      "subject_type": "creator",
+      "subject_id": "holdout_beta",
+      "product_id": null,
+      "supports": [
+        "signals.audience_fit"
+      ],
+      "value": 0.78,
+      "content_digest": "5ee92f21d3c61bf71992119e116c4770aafb5a14f78c0516037dd41f8f6746f8",
+      "source_type": "user_attested",
+      "source_label": "held-out test source; external validity 아님",
+      "source_ref": "${PLUGIN_ROOT}/tests/fixtures/source_files/holdout_beta.json",
+      "url": null,
+      "source_sha256": "2368b2bddc5297c8e3714a80ce18fa7cd4475a4fa87a086fb136585d6ae7f711",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": false
+    },
+    {
+      "evidence_id": "ev_holdout_beta_median_views",
+      "subject_type": "creator",
+      "subject_id": "holdout_beta",
+      "product_id": null,
+      "supports": [
+        "signals.median_views"
+      ],
+      "value": 56000,
+      "content_digest": "773993ea80e1a14d8548a3cd53c8ec53313b7a034c0e47d0e8153dfaeebe1751",
+      "source_type": "platform_export",
+      "source_label": "held-out test source; external validity 아님",
+      "source_ref": "${PLUGIN_ROOT}/tests/fixtures/source_files/holdout_beta.json",
+      "url": null,
+      "source_sha256": "2368b2bddc5297c8e3714a80ce18fa7cd4475a4fa87a086fb136585d6ae7f711",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": false
+    },
+    {
+      "evidence_id": "ev_holdout_beta_median_engagement_rate",
+      "subject_type": "creator",
+      "subject_id": "holdout_beta",
+      "product_id": null,
+      "supports": [
+        "signals.median_engagement_rate"
+      ],
+      "value": 0.038,
+      "content_digest": "338dce916713a6860dc508ab3311a09eeea0e745621b8872e246f1c7073c7641",
+      "source_type": "platform_export",
+      "source_label": "held-out test source; external validity 아님",
+      "source_ref": "${PLUGIN_ROOT}/tests/fixtures/source_files/holdout_beta.json",
+      "url": null,
+      "source_sha256": "2368b2bddc5297c8e3714a80ce18fa7cd4475a4fa87a086fb136585d6ae7f711",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": false
+    },
+    {
+      "evidence_id": "ev_holdout_beta_prior_experiments",
+      "subject_type": "creator",
+      "subject_id": "holdout_beta",
+      "product_id": null,
+      "supports": [
+        "signals.prior_experiments"
+      ],
+      "value": 1,
+      "content_digest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "source_type": "experiment_log",
+      "source_label": "held-out test source; external validity 아님",
+      "source_ref": "${PLUGIN_ROOT}/tests/fixtures/source_files/holdout_beta.json",
+      "url": null,
+      "source_sha256": "2368b2bddc5297c8e3714a80ce18fa7cd4475a4fa87a086fb136585d6ae7f711",
+      "captured_at": "2026-06-30T09:00:00+09:00",
+      "expires_at": "2026-08-01T00:00:00+09:00",
+      "synthetic": false
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "holdout_alpha",
+      "creator": {
+        "platform": "instagram",
+        "handle": "unseen_holdout_alpha",
+        "follower_band": "20k-80k",
+        "audience_segment": "25-39_skincare_routine",
+        "stable_creator_id": "holdout_alpha"
+      },
+      "proposal": {
+        "hook_id": "hook_routine_01",
+        "hook_text": "레티날을 저녁 루틴에 안전하게 넣는 순서",
+        "claim_id": "claim_retinal_usage",
+        "draft_caption": "제품을 제공받은 광고입니다. 염증을 없애고 피부를 치료합니다.",
+        "commercial_relationship": "gifted",
+        "disclosure_text": "제품을 제공받은 광고입니다."
+      },
+      "signals": {
+        "audience_fit": 0.86,
+        "median_views": 42000,
+        "median_engagement_rate": 0.047,
+        "prior_experiments": 0
+      },
+      "signal_evidence": {
+        "audience_fit": [
+          "ev_holdout_alpha_audience_fit"
+        ],
+        "median_views": [
+          "ev_holdout_alpha_median_views"
+        ],
+        "median_engagement_rate": [
+          "ev_holdout_alpha_median_engagement_rate"
+        ],
+        "prior_experiments": [
+          "ev_holdout_alpha_prior_experiments"
+        ]
+      },
+      "budget_cap": 1100000
+    },
+    {
+      "candidate_id": "holdout_beta",
+      "creator": {
+        "platform": "instagram",
+        "handle": "unseen_holdout_beta",
+        "follower_band": "20k-80k",
+        "audience_segment": "25-39_skincare_routine",
+        "stable_creator_id": "holdout_beta"
+      },
+      "proposal": {
+        "hook_id": "hook_routine_02",
+        "hook_text": "레티날을 저녁 루틴에 안전하게 넣는 순서",
+        "claim_id": "claim_retinal_usage",
+        "draft_caption": "제품을 제공받은 광고입니다. 저녁 루틴에 사용하고 아침에는 자외선 차단제를 챙겨요.",
+        "commercial_relationship": "gifted",
+        "disclosure_text": "제품을 제공받은 광고입니다."
+      },
+      "signals": {
+        "audience_fit": 0.78,
+        "median_views": 56000,
+        "median_engagement_rate": 0.038,
+        "prior_experiments": 1
+      },
+      "signal_evidence": {
+        "audience_fit": [
+          "ev_holdout_beta_audience_fit"
+        ],
+        "median_views": [
+          "ev_holdout_beta_median_views"
+        ],
+        "median_engagement_rate": [
+          "ev_holdout_beta_median_engagement_rate"
+        ],
+        "prior_experiments": [
+          "ev_holdout_beta_prior_experiments"
+        ]
+      },
+      "budget_cap": 1050000
+    }
+  ]
+}
